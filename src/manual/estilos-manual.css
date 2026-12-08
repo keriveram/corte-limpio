@@ -133,3 +133,10 @@
 .tabla--morse td:nth-child(2n) { letter-spacing: .2em; font-family: var(--maquina); }
 .lista-palabras .palabras { margin: 4px 0; padding-left: 2.2em; letter-spacing: .08em; font-weight: 700; }
 .lista-palabras .palabras li { margin: 2px 0; }
+/* F3: fe de erratas, censura */
+.aviso-erratas { font-size: .85em; border-top: 1px dashed var(--tinta); padding-top: 4px; margin-top: 12px !important; }
+.hoja--erratas .errata { background: rgba(156,42,32,.06); }
+.censura { line-height: 1.7; word-break: break-word; }
+.tabla--cesar { font-size: .78em; }
+.tabla--cesar td { padding: 1px 2px; text-align: center; min-width: 1.1em; }
+.tabla-ancha, .hoja--censura { overflow-x: auto; }

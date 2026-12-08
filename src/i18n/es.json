@@ -615,5 +615,24 @@
   "p2": "Excepción: si {borde}, la palanca buena es la {lado}.",
   "p3": "La palanca equivocada no causa error, pero lo carga tres veces más rápido.",
   "nota": "Tarda casi un minuto en llenarse y unos seis segundos en vaciarse. Empieza a cargarse 20 segundos después de que arranque el reloj."
+ },
+ "erratas": {
+  "titulo": "Fe de erratas",
+  "intro": "Las siguientes correcciones anulan lo impreso en las páginas anteriores. Lo que dice esta hoja es lo que vale.",
+  "recordatorio": "Antes de actuar, revise la Fe de erratas al final del manual.",
+  "firma": "— Departamento de Publicaciones Técnicas. Lamentamos las molestias.",
+  "resistencias": "En la tabla de bornes, donde dice {a} debe decir {b}, y donde dice {b} debe decir {a}.",
+  "telegrafo": "En la lista de frecuencias, {a} va en {fa} MHz y {b} va en {fb} MHz.",
+  "condensador": "La palanca de descarga normal no es la {a} sino la {b}. La excepción sigue igual, pero intercambiando las palancas.",
+  "valvula": "La pregunta del código {codigo} debe leerse: ¿{pregunta}?",
+  "pulsador": "En la tabla de la tira de luz, el {a} corresponde al {da} y el {b} al {db}."
+ },
+ "censura": {
+  "titulo": "Párrafos censurados",
+  "intro": "Por orden superior, algunos párrafos de este manual salen cifrados (bloques negros). No son decoración: contienen reglas que hay que aplicar.",
+  "clave": "La clave es el número de lados de la figura del fabricante {fab} más la posición del puerto {puerto} en la galería de puertos de la sección general (el primero es el 1).",
+  "como": "Para leer un párrafo cifrado, retroceda cada letra tantos lugares como diga la clave (después de la A viene la Z). Las letras van sin tildes y sin Ñ; los números y signos no cambian.",
+  "ejemplo": "Ejemplo con clave 3: «{cifrado}» se lee PALANCA.",
+  "donde": "En este manual hay párrafos cifrados en: {lista}."
  }
 }

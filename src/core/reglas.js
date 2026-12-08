@@ -20,8 +20,21 @@ export function construirReglas(exp, nivel, edicion) {
     const m = MODULOS.find((x) => x.id === id);
     porModulo[id] = m.generarReglas(new Rng(semillaModulo(semilla, id)), { exp, edicion });
   }
-  // Ajustes propios del nivel (fe de erratas, censura): se agregan en F3 desde semillaNivel.
-  const extras = { semillaNivel: semillaNivel(semilla, nivel) };
+  // Fe de erratas (niveles 4–5): una página posterior del manual corrige reglas de módulos.
+  // La página del módulo sigue mostrando la regla original; la que vale es la corregida.
+  const extras = { semillaNivel: semillaNivel(semilla, nivel), erratas: [], originales: {} };
+  const nErratas = nivel >= 5 ? 2 : nivel >= 4 ? 1 : 0;
+  if (nErratas) {
+    const rng = new Rng(extras.semillaNivel + '|erratas');
+    const candidatos = ids.filter((id) => MODULOS.find((x) => x.id === id).fesDeErratas);
+    for (const id of rng.muestra(candidatos, Math.min(nErratas, candidatos.length))) {
+      const def = MODULOS.find((x) => x.id === id);
+      const { reglas: nuevas, nota } = def.fesDeErratas(porModulo[id], rng.hijo(id));
+      extras.originales[id] = porModulo[id];
+      porModulo[id] = nuevas;
+      extras.erratas.push({ id, nota });
+    }
+  }
   const r = { semilla, exp, nivel, edicion, ids, porModulo, extras };
   cache.set(clave, r);
   return r;

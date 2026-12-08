@@ -1,5 +1,5 @@
 # STATUS
-Última actualización: 2026-12-08 04:28 UTC
+Última actualización: 2026-12-08 04:32 UTC
 Fase actual: F3 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
@@ -12,8 +12,9 @@ Fase actual: F3 — en curso
 - F3: módulo Telégrafo (lámpara Morse con pitido al ampliar, 16 palabras en español → frecuencia, dial y TX; apéndice Morse; corrimiento de fila según bordes).
 - F3: módulo Cerradura de rodillos (5 rodillos × 6 letras, 30 palabras por expediente con solución única garantizada; variante al revés según bordes).
 - F3: módulo Condensador (needy, nivel 4+: se carga en ~55 s, la palanca correcta lo vacía en ~6 s, la equivocada lo carga ×3); los needies ya no se repiten en una bomba mientras haya tipos distintos.
+- F3: fe de erratas (niveles 4–5: 1 o 2 correcciones en una página posterior que cambian la regla vigente de resistencias, telégrafo, condensador, válvula o pulsador) y censura con cifrado César (1 o 2 módulos, máx. 2 párrafos cada uno; página con la clave y tira del alfabeto).
 ## SIGUIENTE PASO EXACTO
-Implementar fe de erratas y censura (cifrado César con desplazamiento desde los bordes) en src/core/reglas.js (extras.paginas y extras.filtros) para niveles 4–5.
+Finalizar data/dificultades.json y escribir docs/BALANCE.md (tiempos por carga, errores, aceleración, needies, simulación de márgenes).
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -47,5 +48,7 @@ Implementar fe de erratas y censura (cifrado César con desplazamiento desde los
 - Rodillos: los distractores de cada rodillo salen de letras de otras palabras de la lista en esa posición, para obligar a descartar con varios rodillos; se rechaza toda instancia con más de una palabra formable.
 - Condensador: empieza a cargarse 20 s después de arrancar el reloj, para que el equipo se organice; al llenarse cuenta un error y vuelve a cero.
 - Needies: se eligen sin repetir tipo (bolsa barajada) mientras haya tipos disponibles.
+- Censura: el manual no conoce la bomba concreta, así que la clave del César sale de los datos de bordes del propio manual (lados de la figura de un fabricante + posición de un puerto en la galería). Así es determinista y el Indicador puede descifrar durante la lectura.
+- Erratas: la página del módulo muestra la regla original y cada página de módulo recuerda revisar la Fe de erratas (en todas, para no delatar cuáles cambian).
 ## Problemas conocidos
 - Ninguno todavía.

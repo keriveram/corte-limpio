@@ -65,6 +65,11 @@ export default {
     const p = palancaCorrecta(reglas, bordes);
     return [{ zona: p, evento: { tipo: 'abajo' } }, { zona: p, evento: { tipo: 'arriba' }, esperaMs: Math.ceil((visible.carga * BAJADA_MS) / LLENO) + 300 }];
   },
+  fesDeErratas(reglas) {
+    const r = structuredClone(reglas);
+    r.palanca = reglas.palanca === 'izq' ? 'der' : 'izq';
+    return { reglas: r, nota: { clave: 'erratas.condensador', p: { a: 'condensador.' + reglas.palanca, b: 'condensador.' + r.palanca }, traducirP: ['a', 'b'] } };
+  },
   recuerdos() { return []; },
   dibujar(estado, p, tt) {
     p.placa(ledDe(estado, tt));

@@ -3,6 +3,7 @@ import { generarReglas, respuesta, ACTIVA_MS, PRIMERA_MS } from './reglas.js';
 import { paginaManual } from './manual.js';
 import { dibujar, zonas } from './vista.js';
 import { Rng } from '../../core/rng.js';
+import { condicionAleatoria } from '../../core/condiciones.js';
 
 function programar(estado, desde) {
   const rng = new Rng(estado.semilla + '|ciclo:' + estado.ciclo);
@@ -60,6 +61,15 @@ export default {
   solucionar(visible, reglas, bordes) {
     if (!visible.activa) return [];
     return [{ zona: respuesta(reglas, visible.codigo, bordes), evento: { tipo: 'abajo' } }];
+  },
+  fesDeErratas(reglas, rng) {
+    const r = structuredClone(reglas);
+    const q = rng.elegir(r.preguntas);
+    const usadas = new Set(r.preguntas.map((x) => JSON.stringify(x.cond)));
+    let cond;
+    do { cond = condicionAleatoria(rng); } while (usadas.has(JSON.stringify(cond)));
+    q.cond = cond;
+    return { reglas: r, nota: { clave: 'erratas.valvula', p: { codigo: q.codigo }, conds: { pregunta: cond } } };
   },
   recuerdos() { return []; },
 };

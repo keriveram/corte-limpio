@@ -1,5 +1,5 @@
 // Módulo Telégrafo: Morse con palabras en español y un dial de frecuencias.
-import { generarReglas, frecCorrecta, N_FREC, pulso } from './reglas.js';
+import { generarReglas, frecCorrecta, N_FREC, pulso, textoFrec } from './reglas.js';
 import { paginaManual, apendice } from './manual.js';
 import { dibujar, zonas } from './vista.js';
 import { opcionesCon } from '../comun.js';
@@ -40,6 +40,12 @@ export default {
     for (let i = 0; i < Math.abs(d); i++) pasos.push({ zona: d > 0 ? 'der' : 'izq', evento: { tipo: 'abajo' }, esperaMs: 150 }, { zona: d > 0 ? 'der' : 'izq', evento: { tipo: 'arriba' }, esperaMs: 100 });
     pasos.push({ zona: 'tx', evento: { tipo: 'abajo' } });
     return pasos;
+  },
+  fesDeErratas(reglas, rng) {
+    const r = structuredClone(reglas);
+    const [i, j] = rng.muestra(r.filas.map((_, k) => k), 2);
+    [r.filas[i].frec, r.filas[j].frec] = [r.filas[j].frec, r.filas[i].frec];
+    return { reglas: r, nota: { clave: 'erratas.telegrafo', p: { a: r.filas[i].palabra, fa: textoFrec(r.filas[i].frec), b: r.filas[j].palabra, fb: textoFrec(r.filas[j].frec) } } };
   },
   recuerdos(estado, rng, reglas) {
     const universo = reglas ? reglas.filas.map((f) => f.palabra) : [estado.palabra, 'FARO', 'NUBE', 'PLOMO', 'VAPOR'];

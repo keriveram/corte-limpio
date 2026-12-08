@@ -48,6 +48,12 @@ export default {
     const d = digitoSoltar(reglas, visible.colorTiraReal, bordes);
     return [{ zona: 'boton', evento: { tipo: 'abajo' } }, { zona: 'boton', evento: { tipo: 'arriba' }, esperaMs: 1000, relojConDigito: d }];
   },
+  fesDeErratas(reglas, rng) {
+    const r = structuredClone(reglas);
+    const [a, b] = rng.muestra(COLORES_TIRA, 2);
+    [r.tira[a], r.tira[b]] = [r.tira[b], r.tira[a]];
+    return { reglas: r, nota: { clave: 'erratas.pulsador', p: { a: 'comun.color.' + a, da: r.tira[a], b: 'comun.color.' + b, db: r.tira[b] }, traducirP: ['a', 'b'] } };
+  },
   recuerdos(estado, rng) {
     return [
       { clave: 'pulsador.palabra', pregunta: 'pulsador.palabra', respuesta: estado.palabra, opciones: opcionesCon(estado.palabra, PALABRAS_BOTON, rng) },
