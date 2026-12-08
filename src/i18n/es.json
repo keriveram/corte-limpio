@@ -128,7 +128,8 @@
   "valvula": "Válvula",
   "nucleo": "Núcleo (interrogatorio)",
   "resistencias": "Banco de resistencias",
-  "telegrafo": "Telégrafo"
+  "telegrafo": "Telégrafo",
+  "combinacion": "Cerradura de rodillos"
  },
  "cables": {
   "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
@@ -596,5 +597,13 @@
   "nota": "Varias palabras empiezan igual: no se apresure a cortar la lectura.",
   "apendiceTitulo": "Alfabeto Morse internacional",
   "apendiceTxt": "• = punto (destello corto), ▬ = raya (destello largo, el triple del punto)."
+ },
+ "combinacion": {
+  "intro": "Cinco rodillos con seis letras cada uno. De la lista de abajo, solo UNA palabra se puede formar con las letras de los rodillos. Hay que formarla y presionar ABRIR.",
+  "p1": "El Desarmador gira cada rodillo y dicta sus seis letras (las flechas mueven el rodillo una letra).",
+  "p2": "Tache de la lista toda palabra cuya primera letra no esté en el primer rodillo, cuya segunda no esté en el segundo, y así.",
+  "p3": "Cuando quede una sola palabra, el Desarmador la forma en la franja roja y presiona ABRIR. Abrir con otra palabra es un error.",
+  "alReves": "Si {borde}, la palabra se forma al revés: su última letra va en el primer rodillo (el de la izquierda).",
+  "consejo": "Consejo: dicten rodillo por rodillo y descarten a medida que avanzan; muchas veces bastan tres rodillos."
  }
 }

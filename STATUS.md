@@ -1,5 +1,5 @@
 # STATUS
-Última actualización: 2026-12-08 04:25 UTC
+Última actualización: 2026-12-08 04:26 UTC
 Fase actual: F3 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
@@ -10,8 +10,9 @@ Fase actual: F3 — en curso
 - F2 terminada: niveles 1 a 3 completos y jugables (capas, tapa, válvula, núcleo), revisados en navegador.
 - F3: módulo Banco de resistencias (código de colores, serie, ley de Ohm, borne por rango; apéndice con tabla de colores; recuerdo de voltaje; bornes equilibrados).
 - F3: módulo Telégrafo (lámpara Morse con pitido al ampliar, 16 palabras en español → frecuencia, dial y TX; apéndice Morse; corrimiento de fila según bordes).
+- F3: módulo Cerradura de rodillos (5 rodillos × 6 letras, 30 palabras por expediente con solución única garantizada; variante al revés según bordes).
 ## SIGUIENTE PASO EXACTO
-Crear src/modulos/combinacion/ (5 rodillos de letras, lista de palabras del manual con una sola formable; firma del exp. 8) y registrarlo.
+Crear src/modulos/condensador/ (needy, nivel mínimo 4: se carga solo; mantener la palanca lo descarga) y registrarlo.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -42,5 +43,6 @@ Crear src/modulos/combinacion/ (5 rodillos de letras, lista de palabras del manu
 - Registro de etapas: un error reinicia en la etapa 1 con números nuevos (derivados de la semilla de la instancia y el número de intento).
 - Resistencias: la instancia se genera con al menos 15 % de margen respecto a cualquier límite de la tabla, para que una estimación mental baste; el rango objetivo se sortea primero para que los 4 bornes salgan con igual frecuencia.
 - Telégrafo: peso 2 y nivel mínimo 3 según la tabla 5.1; el pitido Morse solo suena con el módulo ampliado, para no ensuciar el audio.
+- Rodillos: los distractores de cada rodillo salen de letras de otras palabras de la lista en esa posición, para obligar a descartar con varios rodillos; se rechaza toda instancia con más de una palabra formable.
 ## Problemas conocidos
 - Ninguno todavía.

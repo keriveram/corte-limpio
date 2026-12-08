@@ -131,3 +131,5 @@
 .cabeza .relleno { fill: var(--tinta); }
 .lista-cabezas li { display: flex; align-items: center; gap: 8px; }
 .tabla--morse td:nth-child(2n) { letter-spacing: .2em; font-family: var(--maquina); }
+.lista-palabras .palabras { margin: 4px 0; padding-left: 2.2em; letter-spacing: .08em; font-weight: 700; }
+.lista-palabras .palabras li { margin: 2px 0; }

@@ -8,6 +8,7 @@ import laberinto from './laberinto/index.js';
 import tornillos from './tornillos/index.js';
 import resistencias from './resistencias/index.js';
 import telegrafo from './telegrafo/index.js';
+import combinacion from './combinacion/index.js';
 import valvula from './valvula/index.js';
 import nucleo from './nucleo/index.js';
 
@@ -40,6 +41,7 @@ export const MODULOS = [
   tornillos,
   resistencias,
   telegrafo,
+  combinacion,
   valvula,
   nucleo,
 ];
