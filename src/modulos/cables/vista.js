@@ -39,6 +39,22 @@ export function dibujar(estado, p, t, ctxJ = {}) {
       if (c.franja) { p.rect(34, y - 4, 9, 9, 'sombra'); p.texto(letraColor(c.franja), 36, y - 3, 'amarillo'); }
     }
   }
+  dibujarAlicate(estado, p, t);
+}
+
+/** Alicate que se cierra sobre el cable recién cortado (350 ms). */
+function alicate(p, y, f) {
+  const a = Math.round(6 * (1 - f)); // apertura de las puntas
+  p.poligono([[64, y - 1 - a], [80, y - 10 - a], [104, y - 18], [100, y - 22], [76, y - 14 - a], [62, y - 3 - a]], 'metalOscuro');
+  p.poligono([[64, y + 1 + a], [80, y + 10 + a], [104, y + 18], [100, y + 22], [76, y + 14 + a], [62, y + 3 + a]], 'metalOscuro');
+  p.rect(96, y - 26, 18, 8, 'rojo'); p.rect(96, y + 18, 18, 8, 'rojo');
+  p.circulo(80, y, 3, 'metalClaro');
+}
+
+export function dibujarAlicate(estado, p, t) {
+  const c = estado.corte;
+  if (!c || t - c.en > 350 || t < c.en) return;
+  alicate(p, yCable(c.i, estado.cables.length), (t - c.en) / 350);
 }
 
 const LETRAS = { rojo: 'R', azul: 'Z', amarillo: 'A', blanco: 'B', negro: 'N', verde: 'V' };

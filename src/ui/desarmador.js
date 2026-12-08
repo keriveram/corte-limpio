@@ -43,6 +43,7 @@ export function montarDesarmador(raiz, app) {
   let confirmarListo = false;
   let finMostrado = false;
   let pitando = false;
+  let zumbido = 0;
 
   const guardar = () => guardarPartida(partida);
 
@@ -161,7 +162,7 @@ export function montarDesarmador(raiz, app) {
     }
     if (eventos.length) guardar();
     if (partida.capaActual !== capaAntes.v) {
-      capaAntes.v = partida.capaActual; sonar('tapa');
+      capaAntes.v = partida.capaActual; sonar('tapa'); escena.tapaEn = ahora;
       escena.vista = 'frente'; escena.zoom = null; actualizarControles();
     }
     // Si el módulo ampliado dejó de estar visible (cambio de capa), volver.
@@ -173,6 +174,8 @@ export function montarDesarmador(raiz, app) {
       if (seg !== ultimoSeg) { ultimoSeg = seg; sonar(ms < 30000 ? 'ticDoble' : 'tic'); }
       raizJuego.classList.toggle('urgente', ms < 30000);
     }
+    // Zumbido del condensador mientras se sostiene la palanca.
+    if (!partida.fin && partida.modulos.some((m) => m.id === 'condensador' && m.estado.sostenida) && ahora - zumbido > 190) { zumbido = ahora; sonar('condensador'); }
     // Pitidos del módulo ampliado (telégrafo): suena al encenderse cada tramo.
     const mz = escena.zoom && partida.modulos.find((m) => m.uid === escena.zoom);
     const defz = mz && modulo(mz.id);

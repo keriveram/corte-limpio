@@ -24,11 +24,13 @@ export default {
   },
   dibujar,
   zonas,
+  alCargar(estado) { estado.corte = null; },
   accion(estado, idZona, evento, ctx) {
     if (evento.tipo !== 'abajo' || estado.resuelto) return { estado, resultado: 'nada' };
     const i = Number(idZona.slice(1));
     if (estado.cortados[i]) return { estado, resultado: 'nada' };
     estado.cortados[i] = true;
+    estado.corte = { i, en: ctx.ahora };
     const { indice } = resolverCables(ctx.reglas, estado.cables, ctx.bordes);
     if (i === indice) {
       estado.cortadoCorrecto = i;

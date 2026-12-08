@@ -7,7 +7,8 @@ import { fabricanteDe } from '../core/bordes.js';
 import { codigoVerificacion } from '../core/verificacion.js';
 import { t as tx } from '../i18n/i18n.js';
 import { dibujarPuerto, dibujarFigura, dibujarCandado, sieteSegmentos } from './dibujos.js';
-import { dibujarFondo } from './fondos.js';
+import { dibujarFondo, intensidadLuz } from './fondos.js';
+import { postprocesar } from './postproceso.js';
 import { peligroActivo, sacudida, dibujarPeligro, manchaEscarcha, dibujarEscarcha, hojaPapel, dibujarHoja, CELDA } from './peligros.js';
 
 export const CARAS = ['frente', 'derecha', 'atras', 'izquierda'];
@@ -173,8 +174,31 @@ export class Escena {
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     dibujarPeligro(p, this.peligro, this.l.W, this.l.H, HUD, ahora, this.foco);
     for (const h of this.hojas) dibujarHoja(p, h);
+    this.dibujarTapaLevantada(ahora);
     this.dibujarHUD(partida, ahora);
     if (partida.fase === 'lectura') this.dibujarBloqueo(ahora);
+    if (this.opciones.efectos !== false) postprocesar(ctx, this.l.W, this.l.H, ahora, { bajonLuz: intensidadLuz(ahora, this.opciones.expediente) < 16 });
+  }
+
+  /** Al abrir una capa: la tapa de la carcasa sube y se va (600 ms). */
+  dibujarTapaLevantada(ahora) {
+    if (!this.tapaEn || ahora - this.tapaEn > 650 || this.opciones.efectos === false) return;
+    const p = this.p, W = this.l.W, H = this.l.H;
+    const f = (ahora - this.tapaEn) / 650;
+    const y = Math.floor(HUD - (H - HUD) * f * f);
+    const alto = H - HUD;
+    p.rect(8, y + 6, W - 16, alto - 12, 'metal');
+    p.tramado(8, y + 6, W - 16, alto - 12, 'metal', 'metalOscuro', 5);
+    p.marco(8, y + 6, W - 16, alto - 12, 'sombra', 2);
+    p.rect(8, y + alto - 10, W - 16, 4, 'sombra');
+  }
+
+  /** El LED de cada módulo se refleja en la carcasa, en la ranura de arriba. */
+  reflejoLed(estado, ps, ahora) {
+    const c = estado.resuelto ? '#7be05260' : estado.errorEn && ahora - estado.errorEn < 900 ? '#ee4a2e70' : null;
+    if (!c) return;
+    this.p.rect(ps.x + 106, ps.y - 3, 20, 2, c);
+    this.p.rect(ps.x + 129, ps.y + 2, 2, 12, c);
   }
 
   dibujarCarcasa(w, h, interior) {
@@ -213,6 +237,8 @@ export class Escena {
         modulo(m.id).dibujar(m.estado, p, ahora, this.ctxDibujo(partida, m, ahora));
         if (this.escarcha.has(m.uid)) dibujarEscarcha(p, this.escarcha.get(m.uid), ahora);
       }
+      ctx.setTransform(g.s, 0, 0, g.s, g.ox + dx, g.oy + dy);
+      for (const m of mods) this.reflejoLed(m.estado, this.posSlot(m.slot), ahora);
     } else if (this.vista === 'derecha') this.dibujarDerecha(partida, g);
     else if (this.vista === 'izquierda') this.dibujarIzquierda(partida, g);
     ctx.setTransform(1, 0, 0, 1, 0, 0);

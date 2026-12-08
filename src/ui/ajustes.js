@@ -5,7 +5,8 @@ import { leer, escribir } from '../core/persistencia.js';
 import { volumen, aplicarVolumen, desbloquear } from '../audio/sintetizador.js';
 import { sonar } from '../audio/sonidos.js';
 
-export const ajustes = leer('ajustes', { efectos: true, daltonico: false, tamManual: 17, peligros: true });
+const reducir = typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+export const ajustes = leer('ajustes', { efectos: !reducir, daltonico: false, tamManual: 17, peligros: true });
 
 export function guardarAjustes() {
   escribir('ajustes', ajustes);

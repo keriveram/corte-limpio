@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:39 UTC
-Fase actual: F4 — terminada
+Última actualización: 2026-12-08 04:41 UTC
+Fase actual: F5 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -16,8 +16,9 @@ Fase actual: F4 — terminada
 - F3: dificultades.json confirmado con la tabla de la sección 6 (carga dentro de rango en los 5 niveles, s_nivel decreciente, aceleración ×1,15/×1,25) y docs/BALANCE.md con tabla, mediciones de 600 bombas por nivel y guía de recalibración; script tests/ayudas/medir-balance.mjs.
 - F4: peligros del escenario en src/render/peligros.js (apagón, escarcha que se frota, túnel, papeleo que se quita con un toque, interferencia, estática, vibración, alarma, oscuridad con linterna en el último toque); deterministas por (bomba, ventana de 20 s), nunca en los primeros 20 s, frecuencia por nivel desde el JSON; sonido propio; desactivables en Ajustes.
 - F4: fondos propios por expediente (pared, superficie y objeto del lugar en capa fija cacheada + detalles animados: luces del tren, vaho, osciloscopio, baliza, estrellas); módulo firma garantizado (exp. 5 resistencias, 6 telégrafo, 8 rodillos) desde su nivel mínimo; ornamentos del manual por expediente (cinta, etiqueta de frío, tiquete, sello notarial, cuadrícula, bitácora, remaches, perforado, estrellas) y parágrafos notariales con remisiones.
+- F5: postproceso desactivable (barrido, viñeta tramada, grano, aberración leve, bajón de luz); animaciones: alicate al cortar, tapa que sube al abrir capa, reflejo del LED en la carcasa; zumbido continuo del condensador; efectos apagados por defecto si el sistema pide menos movimiento.
 ## SIGUIENTE PASO EXACTO
-Empezar F5: postproceso desactivable (líneas de barrido, viñeta, grano, aberración cromática leve) en src/render/postproceso.js, aplicado al final de Escena.dibujar.
+Revisar la lista de la sección 8.3 punto por punto en las pantallas HTML (portada, rol, selección, verificación, informe, ajustes) y corregir lo que delate 'hecho con IA'; luego repasar los sonidos de la sección 9.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
