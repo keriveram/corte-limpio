@@ -218,3 +218,9 @@ body[data-pantalla="indicador"] { background: #1b1913; }
 .muestra-texto { background: #d7cfb4; padding: 10px !important; margin: 0; }
 .guia__sub { font-family: var(--sello); text-transform: uppercase; margin: 12px 0 0; font-size: 22px; color: var(--sodio); }
 .guia .texto-seco { margin: 2px 0; }
+@media (max-width: 420px) {
+  /* Informe angosto: etiqueta arriba, dato debajo, para no partir la semilla ni la causa. */
+  .informe__datos { grid-template-columns: 1fr; gap: 0; font-size: 16px; }
+  .informe__datos dt { margin-top: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: .05em; opacity: .8; }
+  .informe__datos dd { overflow-wrap: normal; }
+}
