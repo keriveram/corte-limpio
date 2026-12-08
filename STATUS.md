@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:44 UTC
-Fase actual: F6 — en curso
+Última actualización: 2026-12-08 04:45 UTC
+Fase actual: F6 — terminada
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -19,8 +19,9 @@ Fase actual: F6 — en curso
 - F5: postproceso desactivable (barrido, viñeta tramada, grano, aberración leve, bajón de luz); animaciones: alicate al cortar, tapa que sube al abrir capa, reflejo del LED en la carcasa; zumbido continuo del condensador; efectos apagados por defecto si el sistema pide menos movimiento.
 - F5: revisión de la lista 8.3 en todas las pantallas (sin degradados morados, sin vidrio, sin emojis: se quitó un símbolo de copo de nieve del adorno del manual; todo imita papel, placas y carpetas); sonidos de la sección 9 completos (tic doble en los últimos 30 s y acelerado por errores, corte, botón, tecla, error, resuelto, hoja, destornillador, tapa, condensador, válvula, Morse, explosión con corte y pitido, desactivada, ambientes).
 - F6: README completo con capturas (docs/img), GUIA_DE_USUARIO.md, docs/DISENO.md, docs/ARQUITECTURA.md, docs/AGREGAR_MODULO.md, docs/AGREGAR_EXPEDIENTE.md, docs/RUTA_LANZAMIENTO.md, CREDITOS.md y CHANGELOG.md.
+- F6: modo sin conexión (sw.js de red primero con caché nombrada por versión de reglas y de app; borra cachés viejas; manifest.webmanifest). Impresión del manual y récords locales ya existían.
 ## SIGUIENTE PASO EXACTO
-Extras de F6: impresión del manual (botón Imprimir en el menú del Indicador) y revisar récords locales en el informe; luego F7.
+Empezar F7: crear tests/smoke/smoke.mjs (Playwright: flujo Desarmador nivel 1 y nivel 3 completo, Indicador, recarga) y revisar legibilidad a 360 px.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -59,5 +60,6 @@ Extras de F6: impresión del manual (botón Imprimir en el menú del Indicador) 
 - Nivel 4: la carga siempre da 16 porque sus 9 módulos agotan el catálogo de 9 tipos normales antes de repetir; se deja así (cambia solo al sumar módulos).
 - Notaría y bóveda no tenían peligro: se les dio 'papeleo' (hojas que caen sobre la bomba) y 'alarma' (baliza roja que tiñe los colores), para cumplir 'cada expediente tiene un peligro propio'.
 - El módulo firma se pasa al generador como opción (firma) desde el JSON del expediente; el generador sigue siendo puro.
+- El service worker solo se registra en https (GitHub Pages) y usa red primero: con red siempre se sirve lo último publicado; sin red, lo último guardado. Así no se mezclan versiones del manual.
 ## Problemas conocidos
 - Ninguno todavía.

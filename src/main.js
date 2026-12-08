@@ -15,6 +15,7 @@ import { iniciarLectura, alCargar } from './core/partida.js';
 import { nuevaSemillaBomba, normalizarEdicion } from './core/semillas.js';
 import { guardarPartida, cargarPartida, escribir, leer } from './core/persistencia.js';
 import { desbloquear } from './audio/sintetizador.js';
+import { VERSION_REGLAS, VERSION_APP } from './version.js';
 
 /**
  * @typedef {Object} App
@@ -144,3 +145,8 @@ async function arrancar() {
 
 window.__app = app; // depuración y pruebas de humo
 arrancar();
+
+// Sin conexión: service worker con caché por versión (red primero; ver sw.js).
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  navigator.serviceWorker.register('./sw.js?v=' + VERSION_REGLAS + '-' + VERSION_APP).catch(() => {});
+}

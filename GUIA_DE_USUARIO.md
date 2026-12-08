@@ -99,7 +99,7 @@ Toquen la pantalla una vez (el navegador solo deja sonar después de un toque) y
 El juego pide al navegador que no apague la pantalla durante el desarme, pero no todos lo permiten. Suban el tiempo de bloqueo del teléfono mientras juegan.
 
 **¿Se puede jugar sin internet?**
-Una vez cargada la página, el juego no necesita red. Si la recargan sin conexión, puede que el navegador no la tenga guardada.
+Sí, después de abrirlo una vez con internet: el navegador guarda una copia y la usa si no hay red. Cuando hay red, siempre se usa la versión más nueva.
 
 **¿Se puede jugar solo?**
 Se puede abrir en dos pestañas, pero la gracia está en no ver el manual y la bomba a la vez.

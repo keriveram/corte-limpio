@@ -81,7 +81,7 @@ y abra `http://localhost:8080/`.
 
 - Probar con grupos reales y recalibrar tiempos (ver `docs/BALANCE.md`).
 - Módulos deseables: cifrado con disco, osciloscopio, secuencia de luces.
-- Modo sin conexión (PWA) con caché versionada por `VERSION_REGLAS`.
+- Íconos para instalar como app (el modo sin conexión ya funciona).
 - Otros idiomas (todos los textos ya viven en `src/i18n/`).
 
 ## Créditos
