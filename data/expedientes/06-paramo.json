@@ -1,0 +1,40 @@
+{
+ "numero": 6,
+ "nombre": "Cabina de radioaficionado en el páramo",
+ "apertura": "Tres mil ochocientos metros. El viento se mete por las rendijas y la radio no se calla.",
+ "detalle": "Frailejones por la ventana, termo de tinto, bitácora abierta.",
+ "paleta": {
+  "fondo": "#07080a",
+  "mesa": "#2f2a22",
+  "mesaClara": "#40392d",
+  "mesaOscura": "#16130f",
+  "metal": "#525049",
+  "metalClaro": "#777469",
+  "metalOscuro": "#292824",
+  "luz": "#e8e0c8",
+  "acento": "#d0c050"
+ },
+ "luz": {
+  "tipo": "bombillo",
+  "color": "#f0e2b8",
+  "parpadeo": 2
+ },
+ "ambiente": "viento",
+ "peligro": {
+  "tipo": "estatica",
+  "nombre": "Estática",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": "telegrafo",
+ "manual": {
+  "membrete": "Bitácora de estación — Frecuencias de emergencia",
+  "tono": "bitacora",
+  "ornamento": "bitacora"
+ },
+ "fondo": "paramo"
+}

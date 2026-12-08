@@ -1,0 +1,40 @@
+{
+ "numero": 8,
+ "nombre": "Bóveda de banco",
+ "apertura": "Concreto, acero y una luz halógena que zumba. La puerta se cerró sola.",
+ "detalle": "Cajillas numeradas, piso de concreto pulido, cámara apagada.",
+ "paleta": {
+  "fondo": "#070707",
+  "mesa": "#33322f",
+  "mesaClara": "#45443f",
+  "mesaOscura": "#191917",
+  "metal": "#5c5c58",
+  "metalClaro": "#85847e",
+  "metalOscuro": "#2d2d2b",
+  "luz": "#fff2d0",
+  "acento": "#d8c070"
+ },
+ "luz": {
+  "tipo": "halogena",
+  "color": "#fff0c8",
+  "parpadeo": 0
+ },
+ "ambiente": "boveda",
+ "peligro": {
+  "tipo": "ninguno",
+  "nombre": "Silencio",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": "combinacion",
+ "manual": {
+  "membrete": "Seguridad bancaria — Protocolo de contingencia",
+  "tono": "tecnico",
+  "ornamento": "perforado"
+ },
+ "fondo": "boveda"
+}

@@ -1,5 +1,5 @@
 // Generador pseudoaleatorio propio y determinista: hash cyrb128 + sfc32.
-// Solo enteros de 32 bits. Nunca usar Math.random() en la generación de reglas.
+// Solo enteros de 32 bits. Nunca usar el azar del navegador (Math) en la generación de reglas.
 
 /**
  * Hash de texto a 4 enteros de 32 bits (cyrb128, dominio público).

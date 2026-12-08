@@ -1,0 +1,40 @@
+{
+ "numero": 9,
+ "nombre": "Observatorio",
+ "apertura": "Cúpula abierta, cielo despejado. Casi no se ve nada, y eso es el problema.",
+ "detalle": "Telescopio, cartas estelares, luz roja de lectura.",
+ "paleta": {
+  "fondo": "#030409",
+  "mesa": "#151829",
+  "mesaClara": "#20243a",
+  "mesaOscura": "#0a0b14",
+  "metal": "#3d4152",
+  "metalClaro": "#5d6278",
+  "metalOscuro": "#1f2130",
+  "luz": "#d0d8ff",
+  "acento": "#c04040"
+ },
+ "luz": {
+  "tipo": "oscura",
+  "color": "#ff9a8a",
+  "parpadeo": 0
+ },
+ "ambiente": "observatorio",
+ "peligro": {
+  "tipo": "oscuridad",
+  "nombre": "Oscuridad",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Observatorio — Cuaderno de guardia nocturna",
+  "tono": "astronomico",
+  "ornamento": "estrellas"
+ },
+ "fondo": "observatorio"
+}

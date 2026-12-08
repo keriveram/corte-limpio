@@ -39,11 +39,12 @@ export function elegirModulos(rng, nivel, cantidad, p) {
     const nuevos = pool.filter((m) => m.nivelMinimo === nivel);
     if (nuevos.length && cantidad > 1) elegidos.push(rng.elegir(nuevos).id);
     let bolsa = [];
+    // Como mucho maxRep módulos del mismo tipo (2, o más si el catálogo es corto).
+    const maxRep = Math.max(2, Math.ceil(cantidad / pool.length));
     while (elegidos.length < cantidad) {
       if (!bolsa.length) bolsa = rng.barajar(pool.map((m) => m.id));
       const id = bolsa.pop();
-      // Evitar más de 2 del mismo tipo.
-      if (elegidos.filter((x) => x === id).length >= 2 && pool.length > 1) continue;
+      if (elegidos.filter((x) => x === id).length >= maxRep) continue;
       elegidos.push(id);
     }
     const carga = elegidos.reduce((s, id) => s + modulo(id).peso, 0);

@@ -1,0 +1,40 @@
+{
+ "numero": 5,
+ "nombre": "Laboratorio de física abandonado",
+ "apertura": "El osciloscopio sigue encendido. Nadie apagó la fuente de poder.",
+ "detalle": "Mesón de baldosa, cables de banana, tablero con fórmulas a medio borrar.",
+ "paleta": {
+  "fondo": "#06080a",
+  "mesa": "#26302c",
+  "mesaClara": "#34423c",
+  "mesaOscura": "#121816",
+  "metal": "#4f5753",
+  "metalClaro": "#737d77",
+  "metalOscuro": "#272c2a",
+  "luz": "#d8f2e8",
+  "acento": "#5fd0a8"
+ },
+ "luz": {
+  "tipo": "fluorescente",
+  "color": "#d0f0e4",
+  "parpadeo": 1
+ },
+ "ambiente": "laboratorio",
+ "peligro": {
+  "tipo": "interferencia",
+  "nombre": "Interferencia",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": "resistencias",
+ "manual": {
+  "membrete": "Laboratorio 3 — Guía de práctica (no evaluable)",
+  "tono": "academico",
+  "ornamento": "cuadricula"
+ },
+ "fondo": "laboratorio"
+}

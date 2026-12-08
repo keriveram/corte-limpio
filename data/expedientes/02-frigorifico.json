@@ -1,0 +1,40 @@
+{
+ "numero": 2,
+ "nombre": "Bodega frigorífica",
+ "apertura": "Menos cuatro grados. El vaho no deja ver bien la carcasa.",
+ "detalle": "Cortinas de tiras plásticas, ganchos, ventiladores al fondo.",
+ "paleta": {
+  "fondo": "#05080c",
+  "mesa": "#1d2630",
+  "mesaClara": "#2b3846",
+  "mesaOscura": "#0d1218",
+  "metal": "#56616c",
+  "metalClaro": "#7d8b97",
+  "metalOscuro": "#2a3139",
+  "luz": "#cfe6ff",
+  "acento": "#7fb8e8"
+ },
+ "luz": {
+  "tipo": "fria",
+  "color": "#bcdcff",
+  "parpadeo": 0
+ },
+ "ambiente": "nevera",
+ "peligro": {
+  "tipo": "escarcha",
+  "nombre": "Escarcha",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Cadena de frío — Procedimiento de emergencia",
+  "tono": "tecnico",
+  "ornamento": "etiqueta"
+ },
+ "fondo": "frigorifico"
+}

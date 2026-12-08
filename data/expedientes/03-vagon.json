@@ -1,0 +1,40 @@
+{
+ "numero": 3,
+ "nombre": "Vagón de tren nocturno",
+ "apertura": "Último vagón, ruta al sur. Quedan tres túneles antes de la próxima estación.",
+ "detalle": "Asientos de cuero cuarteado, ventana negra, luces que pasan.",
+ "paleta": {
+  "fondo": "#0a0806",
+  "mesa": "#3a2a1c",
+  "mesaClara": "#4d3926",
+  "mesaOscura": "#1b130c",
+  "metal": "#55493a",
+  "metalClaro": "#7a6a52",
+  "metalOscuro": "#2c241b",
+  "luz": "#f2d49a",
+  "acento": "#e0a850"
+ },
+ "luz": {
+  "tipo": "calida",
+  "color": "#f2d49a",
+  "parpadeo": 1
+ },
+ "ambiente": "tren",
+ "peligro": {
+  "tipo": "tunel",
+  "nombre": "Túneles",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Ferrocarriles — Hoja de ruta reservada",
+  "tono": "tecnico",
+  "ornamento": "tiquete"
+ },
+ "fondo": "vagon"
+}

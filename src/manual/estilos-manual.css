@@ -1,1 +1,111 @@
-/* Estilos del manual (F1) */
+/* Manual del Indicador: fotocopia de un documento técnico. La legibilidad gana. */
+.manual {
+  font-family: var(--maquina);
+  font-size: var(--tam-manual);
+  line-height: 1.45;
+  color: var(--tinta);
+  padding: 8px 8px 120px;
+  max-width: 760px; margin: 0 auto;
+}
+.hoja {
+  position: relative;
+  margin: 0 0 22px;
+  padding: 22px 18px 26px;
+  background-color: #d7cfb4;
+  background-image:
+    radial-gradient(circle at 12% 18%, rgba(60,50,30,.10) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 73% 61%, rgba(60,50,30,.08) 0 1px, transparent 1.5px),
+    radial-gradient(circle at 41% 87%, rgba(60,50,30,.09) 0 1px, transparent 1.5px);
+  background-size: 7px 7px, 11px 11px, 13px 13px;
+  box-shadow: inset 0 0 40px rgba(70,55,30,.45), inset 0 0 6px rgba(40,30,15,.5), 3px 4px 0 #000;
+  scroll-margin-top: 118px;
+}
+/* Marca de grapa en la esquina */
+.hoja::before {
+  content: ''; position: absolute; top: 10px; left: 14px; width: 22px; height: 4px;
+  background: #8c8a84; box-shadow: 0 1px 0 #555; transform: rotate(-8deg);
+}
+/* Aro de café ocasional */
+.hoja:nth-of-type(3n)::after {
+  content: ''; position: absolute; right: 18px; bottom: 30px; width: 74px; height: 74px; border-radius: 50%;
+  border: 5px solid rgba(110,70,30,.16); box-shadow: inset 0 0 0 2px rgba(110,70,30,.08); pointer-events: none;
+}
+.hoja h2 { font-family: var(--sello); font-weight: 700; font-size: 1.45em; text-transform: uppercase; letter-spacing: .03em; margin: 6px 0 12px; border-bottom: 2px solid var(--tinta); padding-bottom: 4px; }
+.hoja h3 { font-family: var(--maquina); font-weight: 700; font-size: 1.05em; margin: 16px 0 6px; text-decoration: underline; text-underline-offset: 3px; }
+.rotulo { font-family: var(--maquina); font-weight: 400; font-size: .7em; margin-right: 6px; opacity: .8; }
+.hoja p { margin: 6px 0; }
+.nota { font-style: italic; }
+.ejemplo { border-left: 3px solid rgba(29,26,20,.5); padding-left: 10px; margin-top: 14px !important; font-size: .95em; }
+
+.reglas { padding-left: 1.6em; margin: 6px 0; }
+.reglas li { margin: 4px 0; padding-left: 2px; }
+.bloque { margin: 10px 0 14px; }
+
+.tabla { border-collapse: collapse; margin: 8px 0; font-size: .95em; }
+.tabla th, .tabla td { border: 1.5px solid var(--tinta); padding: 4px 8px; text-align: left; vertical-align: middle; }
+.tabla th { background: rgba(29,26,20,.12); }
+.muestra { display: inline-block; width: 14px; height: 14px; border: 1.5px solid var(--tinta); vertical-align: -2px; }
+.muestra--rojo { background: #b8312a; } .muestra--azul { background: #3462b0; } .muestra--amarillo { background: #d9b23a; }
+.muestra--blanco { background: #f0ece0; } .muestra--negro { background: #1d1c1a; } .muestra--verde { background: #4e8f3a; }
+.muestra--cafe { background: #6b4226; } .muestra--naranja { background: #cf6b25; } .muestra--morado { background: #6e3f8f; }
+.muestra--gris { background: #7d7a72; } .muestra--dorado { background: #b8963a; } .muestra--plateado { background: #c9cac6; }
+
+/* Portada */
+.portada-manual { min-height: 70vh; }
+.membrete { font-family: var(--sello); text-transform: uppercase; letter-spacing: .12em; font-size: .85em; border-bottom: 1px solid var(--tinta); padding: 0 0 4px 30px; }
+.titulo-manual { font-family: var(--sello); font-weight: 700; font-size: 2.1em; line-height: 1.05; margin: 26px 0 6px; letter-spacing: .02em; }
+.subtitulo-manual { font-size: 1.15em; margin: 0 0 18px; }
+.ficha { display: grid; grid-template-columns: max-content 1fr; gap: 2px 14px; margin: 0 0 20px; }
+.ficha dt { font-weight: 700; } .ficha dd { margin: 0; }
+.sello-verif {
+  display: inline-grid; justify-items: center; padding: 8px 16px; margin: 4px 0 10px 8px;
+  border: 4px double #9c2a20; color: #9c2a20; transform: rotate(var(--giro, -3deg));
+  font-family: var(--sello); text-transform: uppercase; mix-blend-mode: multiply;
+}
+.sello-verif span { font-size: .8em; letter-spacing: .2em; }
+.sello-verif strong { font-size: 2.3em; letter-spacing: .08em; line-height: 1; }
+.sello-confidencial {
+  position: absolute; right: 10px; top: 200px; transform: rotate(11deg); font-size: 1em !important;
+  border: 3px solid rgba(156,42,32,.75); color: rgba(156,42,32,.75); padding: 2px 10px;
+  font-family: var(--sello); font-weight: 700; letter-spacing: .15em; font-size: 1.2em;
+}
+.aviso-legal { font-size: .8em; opacity: .85; margin-top: 30px !important; }
+.instruccion-sello { font-size: .9em; border: 1.5px dashed var(--tinta); padding: 8px; }
+
+/* Índice */
+.indice ol { padding-left: 1.4em; }
+.indice li { margin: 2px 0; }
+.indice a { color: var(--tinta); display: inline-block; padding: 8px 0; min-height: 44px; }
+
+/* Galerías */
+.galeria { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.item-figura { margin: 0; text-align: center; font-size: .85em; width: 104px; }
+.fig-puerto rect, .fig-puerto circle, .fig-puerto path { fill: none; stroke: var(--tinta); stroke-width: 2; }
+.fig-puerto .pin { fill: var(--tinta); stroke: none; }
+.fig-figura polygon { fill: none; stroke: var(--tinta); stroke-width: 2.5; }
+
+/* Glifos */
+.glifo { stroke: var(--tinta); stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.glifo .lleno { fill: var(--tinta); stroke: none; }
+.glifo-tabla { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+.glifo-col { border: 1.5px solid var(--tinta); padding: 2px 4px 6px; display: grid; justify-items: center; gap: 2px; background: rgba(255,255,255,.12); }
+.glifo-col__num { font-weight: 700; border-bottom: 1.5px solid var(--tinta); width: 100%; text-align: center; }
+
+.pie-manual { margin-top: 24px !important; font-size: .85em; text-align: right; }
+
+/* Censura y fe de erratas (niveles 4–5) */
+.censura { background: #1d1a14; color: #d7cfb4; padding: 0 4px; letter-spacing: .12em; font-family: var(--maquina); }
+.errata { border: 2px solid #9c2a20; padding: 8px; margin: 10px 0; }
+
+@media (max-width: 420px) {
+  .hoja { padding: 18px 12px 22px; }
+  .tabla th, .tabla td { padding: 3px 5px; }
+}
+
+@media print {
+  body { background: #fff !important; }
+  .no-imprimir, .barra-indicador, .pestanas, .bloc { display: none !important; }
+  .manual { padding: 0; max-width: none; font-size: 11pt; }
+  .hoja { box-shadow: none; background: #fff; page-break-after: always; break-after: page; }
+  .hoja::before, .hoja::after { display: none; }
+}

@@ -1,7 +1,7 @@
 // Condiciones sobre los bordes de la bomba. Son datos (tipo + parámetros): se evalúan aquí
 // y se redactan con i18n en el manual. Así el texto y la lógica nunca se separan.
 import * as B from './bordes.js';
-import { t } from '../i18n/i18n.js';
+import { t, tr } from '../i18n/i18n.js';
 
 /** @typedef {{tipo: string, k?: number, x?: string}} Condicion */
 
@@ -39,6 +39,7 @@ export function textoCondicion(c) {
   const p = { k: c.k ?? '', x: c.x ?? '' };
   if (c.tipo === 'puerto' || c.tipo === 'sinPuerto') p.x = t('puertos.' + c.x);
   if (c.tipo === 'fabricante') p.x = t('fabricantes.' + c.x + '.nombre');
+  if (c.k === 1 && tr('cond.' + c.tipo + '1')) return t('cond.' + c.tipo + '1', p);
   return t('cond.' + c.tipo, p);
 }
 

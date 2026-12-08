@@ -9,7 +9,7 @@ const cP = (c) => t('comun.colorPlural.' + c);
 
 export function textoCondCable(cond) {
   const p = { c: cP(cond.c || 'rojo'), c2: cP(cond.c2 || 'rojo'), borde: cond.borde ? textoCondicion(cond.borde) : '' };
-  if (cond.tipo === 'unoColor' || cond.tipo === 'ultimoColor' || cond.tipo === 'primeroColor' || cond.tipo === 'bordeConColor') p.c = cS(cond.c);
+  if (cond.tipo === 'unoColor' || cond.tipo === 'variosColor' || cond.tipo === 'ultimoColor' || cond.tipo === 'primeroColor' || cond.tipo === 'bordeConColor') p.c = cS(cond.c);
   return t('cables.cond.' + cond.tipo, p);
 }
 

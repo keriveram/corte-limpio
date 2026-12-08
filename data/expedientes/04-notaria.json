@@ -1,0 +1,40 @@
+{
+ "numero": 4,
+ "nombre": "Notaría",
+ "apertura": "Se firma ante notario o no se firma. La caja llegó en un sobre de manila.",
+ "detalle": "Escritorio de madera, sellos de caucho, papel carbón.",
+ "paleta": {
+  "fondo": "#0b0806",
+  "mesa": "#4a2e1a",
+  "mesaClara": "#5e3c22",
+  "mesaOscura": "#24160c",
+  "metal": "#5a5040",
+  "metalClaro": "#80745c",
+  "metalOscuro": "#2e281f",
+  "luz": "#f0dca8",
+  "acento": "#9c2a20"
+ },
+ "luz": {
+  "tipo": "lampara",
+  "color": "#f0d8a0",
+  "parpadeo": 0
+ },
+ "ambiente": "notaria",
+ "peligro": {
+  "tipo": "ninguno",
+  "nombre": "Silencio",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Notaría Única del Círculo — Protocolo",
+  "tono": "notarial",
+  "ornamento": "sello"
+ },
+ "fondo": "notaria"
+}

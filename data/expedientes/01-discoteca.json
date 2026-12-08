@@ -1,0 +1,40 @@
+{
+ "numero": 1,
+ "nombre": "Baño de discoteca",
+ "apertura": "El bajo atraviesa la pared. Alguien dejó esto en el último cubículo.",
+ "detalle": "Azulejo verde, tubo fluorescente que titila, espejo rajado.",
+ "paleta": {
+  "fondo": "#070a07",
+  "mesa": "#1f2a22",
+  "mesaClara": "#2e3d31",
+  "mesaOscura": "#0f1510",
+  "metal": "#4a4f45",
+  "metalClaro": "#6b7262",
+  "metalOscuro": "#262a23",
+  "luz": "#c8f0b0",
+  "acento": "#8fe36b"
+ },
+ "luz": {
+  "tipo": "fluorescente",
+  "color": "#b8f0a0",
+  "parpadeo": 3
+ },
+ "ambiente": "discoteca",
+ "peligro": {
+  "tipo": "apagon",
+  "nombre": "Corte de luz",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Informe de campo — Unidad nocturna",
+  "tono": "seco",
+  "ornamento": "cinta"
+ },
+ "fondo": "discoteca"
+}

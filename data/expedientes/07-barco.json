@@ -1,0 +1,40 @@
+{
+ "numero": 7,
+ "nombre": "Sala de máquinas de un barco",
+ "apertura": "El motor no para. Luz roja de emergencia y vapor en las tuberías.",
+ "detalle": "Tuberías, manómetros, rejilla de piso, aceite.",
+ "paleta": {
+  "fondo": "#0a0505",
+  "mesa": "#2e1d1a",
+  "mesaClara": "#3e2824",
+  "mesaOscura": "#160d0c",
+  "metal": "#56463f",
+  "metalClaro": "#7c6559",
+  "metalOscuro": "#2c221e",
+  "luz": "#ff8a70",
+  "acento": "#e04a30"
+ },
+ "luz": {
+  "tipo": "emergencia",
+  "color": "#ff7a60",
+  "parpadeo": 2
+ },
+ "ambiente": "motor",
+ "peligro": {
+  "tipo": "vibracion",
+  "nombre": "Vibración",
+  "frecuencia": [
+   0,
+   1,
+   2,
+   3
+  ]
+ },
+ "moduloFirma": null,
+ "manual": {
+  "membrete": "Manual de máquinas — Sección de averías",
+  "tono": "maquinas",
+  "ornamento": "remaches"
+ },
+ "fondo": "barco"
+}

@@ -107,7 +107,9 @@
   "ladosMas": "la figura del fabricante tiene más de {k} lados",
   "mesPar": "el mes de fabricación es par",
   "anioAntes": "la bomba se fabricó antes de {k}",
-  "sumaSerieMas": "los dígitos de la serie suman más de {k}"
+  "sumaSerieMas": "los dígitos de la serie suman más de {k}",
+  "pilasMas1": "hay más de una pila",
+  "puertosMas1": "hay más de un puerto"
  },
  "modulos": {
   "cables": "Cableado",
@@ -168,5 +170,258 @@
   "invertir": "Excepción: si {borde}, presiónelas al revés (de abajo hacia arriba).",
   "sinInvertir": "No hay excepciones para este teclado.",
   "consejo": "Consejo: pongan nombres propios a los símbolos durante la lectura («la horquilla», «el gusano») y úsenlos toda la partida."
+ },
+ "niveles": {
+  "1": {
+   "nombre": "Aprendiz",
+   "desc": "3 módulos, una sola capa. Tres errores permitidos. Tiempo de sobra."
+  },
+  "2": {
+   "nombre": "Técnico",
+   "desc": "5 módulos en dos capas, con tapa de tornillos. Tres errores."
+  },
+  "3": {
+   "nombre": "Especialista",
+   "desc": "7 módulos en dos capas, una válvula que interrumpe y un núcleo que pregunta. Dos errores; cada error acelera el reloj."
+  },
+  "4": {
+   "nombre": "Veterano",
+   "desc": "9 módulos en tres capas, también en la cara trasera. Fe de erratas y párrafos censurados en el manual. Dos errores."
+  },
+  "5": {
+   "nombre": "Sin margen",
+   "desc": "11 módulos en tres capas, dos módulos que interrumpen y un solo error permitido."
+  }
+ },
+ "manual": {
+  "titulo": "MANUAL DE DESACTIVACIÓN",
+  "membrete": "Documento técnico reservado",
+  "expediente": "Expediente {n}",
+  "nivel": "Nivel",
+  "edicion": "Edición",
+  "edicionEstandar": "estándar",
+  "fechaRotulo": "Fecha",
+  "reglas": "Reglas",
+  "fecha": "{dia} de {mes} de {anio}",
+  "meses": [
+   "enero",
+   "febrero",
+   "marzo",
+   "abril",
+   "mayo",
+   "junio",
+   "julio",
+   "agosto",
+   "septiembre",
+   "octubre",
+   "noviembre",
+   "diciembre"
+  ],
+  "selloVerif": "VERIFICACIÓN",
+  "confidencial": "CONFIDENCIAL",
+  "instruccionSello": "Dígale este código en voz alta al Desarmador. Debe coincidir con la calcomanía de la bomba. Si no coincide, eligieron distinto expediente, nivel o edición, o alguien tiene una versión vieja guardada: recarguen la página.",
+  "avisos": [
+   "Este manual no constituye garantía de ningún tipo. La fotocopia es más confiable que el original.",
+   "Prohibida su reproducción, salvo en fotocopiadora de la esquina. Devuélvase al archivo antes de las 5:00 p. m.",
+   "El fabricante no responde por cables mal cortados ni por lectores apresurados.",
+   "Si este documento le llegó por error, por favor siga leyendo de todas formas.",
+   "Las erratas son responsabilidad de quien las encuentre.",
+   "Léase en voz alta, despacio y sin adornos. El otro no ve lo que usted ve."
+  ],
+  "indice": "Índice",
+  "rotulos": {
+   "seco": "§ {n}",
+   "tecnico": "Sección {n}",
+   "notarial": "Artículo {n}°",
+   "bitacora": "Entrada {n}",
+   "maquinas": "Avería {n}",
+   "academico": "Práctica {n}",
+   "astronomico": "Carta {n}"
+  },
+  "general": {
+   "titulo": "Cómo leer la bomba",
+   "intro": "Usted nunca verá la bomba. Todo lo que necesita está en este manual, y todo lo que el Desarmador necesita describir está a la vista en la caja. Pregunte, haga que deletree, no adivine.",
+   "caras": "Caras",
+   "carasTxt": "La caja se gira. Al frente están el reloj y los módulos (en niveles altos, también atrás). A la derecha: placa de serie, puertos e indicadores. A la izquierda: pilas, calcomanía del fabricante y fecha. Arriba: la tapa con tornillos y la calcomanía de verificación.",
+   "serie": "Número de serie",
+   "serieTxt": "Seis caracteres en una placa remachada. Siempre termina en un dígito. Las únicas vocales que pueden aparecer son {vocales}.",
+   "pilas": "Pilas",
+   "pilasTxt": "Hay portapilas AA (dos pilas cada uno) y portapilas D (una pila grande cada uno). «Pilas» cuenta pilas, no portapilas.",
+   "puertos": "Puertos",
+   "indicadores": "Indicadores",
+   "indicadoresTxt": "Etiquetas de tres letras con un LED que puede estar encendido o apagado. Etiquetas posibles: {lista}.",
+   "fabricante": "Fabricante",
+   "fabricanteTxt": "Calcomanía de color con una figura y el nombre del taller. Debajo va la fecha de fabricación (mes y año).",
+   "lados": "{n} lados",
+   "errores": "Errores",
+   "erroresTxt": "Cada acción equivocada enciende un LED rojo junto al reloj. Al llegar al límite del nivel, la bomba explota. En niveles altos, cada error acelera el reloj. El reloj lo ve solo el Desarmador: pídale que lo cante.",
+   "capas": "Capas",
+   "capasTxt": "Desde el nivel 2 la bomba tiene capas. Resuelva todos los módulos de una capa, quite los tornillos de la tapa en el orden correcto y aparecerá la capa siguiente con módulos nuevos."
+  },
+  "apendice": {
+   "titulo": "Apéndice",
+   "vacio": "Sin tablas adicionales para este nivel."
+  },
+  "pie": "Fin del documento. Código {codigo}. Si llegó hasta aquí durante la lectura, bien hecho."
+ },
+ "escena": {
+  "noAbrir": "NO ABRIR",
+  "sinTapa": "SIN TAPA",
+  "verif": "VERIFICACIÓN",
+  "errores": "ERRORES",
+  "enEspera": "EN ESPERA",
+  "serie": "SERIE",
+  "puertos": "PUERTOS",
+  "sinPuertos": "SIN PUERTOS",
+  "indicadores": "INDICADORES",
+  "sinIndicadores": "NINGUNO",
+  "pilas": "PILAS",
+  "sinPilas": "SIN PILAS",
+  "fabricado": "FAB. {mes}-{anio}",
+  "vista": {
+   "frente": "Frente",
+   "derecha": "Derecha",
+   "atras": "Atrás",
+   "izquierda": "Izquierda",
+   "arriba": "Arriba"
+  }
+ },
+ "seleccion": {
+  "eres": "Eres {rol}.",
+  "expediente": "Expediente",
+  "nivel": "Nivel",
+  "mismoExp": "Los dos tienen que elegir exactamente lo mismo.",
+  "datosNivel": "{modulos} módulos · {capas} capa(s) · {errores} error(es) permitidos · unos {tiempo} min",
+  "edicion": "Edición personalizada",
+  "edicionDesc": "Un código de 4 a 6 letras o números que los dos escriben igual. Genera un manual distinto con las mismas reglas de diseño. Para quienes ya se saben el estándar.",
+  "codigoEdicion": "Código de edición",
+  "personalizada": "Partida personalizada",
+  "personalizadaDesc": "Cambia la cantidad de módulos, el tiempo o los errores de esta bomba. El manual sigue siendo el del expediente y nivel elegidos. Solo lo ajusta el Desarmador.",
+  "pModulos": "Módulos",
+  "pMinutos": "Minutos",
+  "pErrores": "Errores",
+  "continuar": "Continuar"
+ },
+ "verif": {
+  "resumen": "Expediente {exp} · {nombre} · Nivel {nivel} ({nombreNivel}) · Edición {ed}",
+  "calcomania": "CÓDIGO EN LA BOMBA",
+  "sello": "SELLO DEL MANUAL",
+  "instruccion": "Díganse este código en voz alta. El Desarmador lo ve en una calcomanía de la bomba; el Indicador, en el sello de la portada del manual.",
+  "siNo": "Si no coincide, eligieron distinto expediente, nivel o edición, o uno de los dos tiene una versión vieja guardada: recarguen la página y vuelvan a elegir.",
+  "copiarEnlace": "Copiar enlace para el indicador",
+  "copiado": "Enlace copiado. Péguelo en el chat de la llamada.",
+  "mensajeCompartir": "Abre este enlace: es tu manual para la bomba.",
+  "coincide": "Coincide: seguir"
+ },
+ "lectura": {
+  "titulo": "Fase de lectura",
+  "explicaDes": "Durante dos minutos verás la bomba completa, pero no podrás tocar nada. Gírala y descríbela. El reloj de verdad arranca al terminar la lectura.",
+  "explicaInd": "Durante dos minutos hojea el manual mientras tu compañero describe la bomba. Lee la página del núcleo, si la hay: dice qué anotar.",
+  "cuenta": "Cuenten en la llamada: «3, 2, 1» y pulsen a la vez.",
+  "empezar": "Empezar lectura"
+ },
+ "juego": {
+  "girarIzq": "Girar a la izquierda",
+  "girarDer": "Girar a la derecha",
+  "arriba": "Arriba",
+  "volver": "Volver",
+  "describe": "Describe la bomba a tu compañero. Todavía no puedes tocar nada.",
+  "lecturaQueda": "Lectura: {t}",
+  "listos": "Estamos listos",
+  "seguro": "¿Seguro? Toca otra vez",
+  "pantallaCompleta": "Pantalla completa"
+ },
+ "ind": {
+  "pausar": "Pausar",
+  "seguir": "Seguir",
+  "ocultar": "Ocultar",
+  "mostrar": "Mostrar",
+  "notas": "Notas",
+  "menu": "Menú",
+  "cerrar": "Cerrar",
+  "notasPista": "Lo que te dicten: serie, pilas, palabras de cada etapa...",
+  "borrarNotas": "Borrar notas",
+  "borrarNotasSeguro": "¿Borrar todas las notas?",
+  "nuevaBomba": "Nueva bomba (reiniciar lectura)",
+  "imprimir": "Imprimir manual",
+  "lectura": "LECTURA",
+  "referencia": "REF. APROX. (el reloj real lo tiene el desarmador)"
+ },
+ "informe": {
+  "tituloExito": "INFORME DE DESACTIVACIÓN",
+  "tituloExplosion": "INFORME DEL INCIDENTE",
+  "inutilizable": "BOMBA INUTILIZADA",
+  "expediente": "Expediente",
+  "nivel": "nivel",
+  "restante": "Tiempo restante",
+  "modulos": "Módulos resueltos",
+  "errores": "Errores",
+  "causa": "Causa",
+  "causas": {
+   "tiempo": "se acabó el tiempo",
+   "errores": "demasiados errores"
+  },
+  "record": "Récord local",
+  "nuevo": "(nuevo)",
+  "semilla": "Semilla de la bomba",
+  "cal": {
+   "limpio": "LIMPIO",
+   "conSudor": "CON SUDOR",
+   "porUnPelo": "POR UN PELO"
+  },
+  "pieExito": "El ventilador se detuvo. Nadie tiene que enterarse de lo cerca que estuvo.",
+  "pieExplosion": "Esta bomba ya no existe. No se puede reintentar: solo pedir otra.",
+  "nuevaBomba": "Nueva bomba"
+ },
+ "ajustes": {
+  "titulo": "Ajustes",
+  "general": "Volumen general",
+  "efectos": "Efectos",
+  "ambiente": "Ambiente",
+  "silencio": "Silencio total",
+  "efectosVisuales": "Efectos visuales (líneas, grano, parpadeo, temblor)",
+  "peligros": "Peligros del escenario (nivel 3 en adelante)",
+  "daltonico": "Modo daltónico (letras en los cables y colores)",
+  "tamManual": "Tamaño del texto del manual",
+  "muestraManual": "Así se ve el texto del manual. Si el cable es rojo, córtelo.",
+  "probar": "Probar sonido"
+ },
+ "guia": {
+  "titulo": "Cómo jugar",
+  "secciones": [
+   {
+    "titulo": "Qué se necesita",
+    "parrafos": [
+     "Dos personas, dos dispositivos y una llamada de voz. Las dos abren este mismo enlace."
+    ]
+   },
+   {
+    "titulo": "Los roles",
+    "parrafos": [
+     "El Desarmador ve la bomba y el reloj. El Indicador tiene el manual y nunca ve la bomba. Solo pueden hablar."
+    ]
+   },
+   {
+    "titulo": "Antes de empezar",
+    "parrafos": [
+     "Elijan el mismo expediente y el mismo nivel. Díganse el código de verificación: tiene que coincidir.",
+     "Cuenten «3, 2, 1» y pulsen «Empezar lectura» a la vez. Hay dos minutos para describir la bomba y hojear el manual sin que corra el reloj."
+    ]
+   },
+   {
+    "titulo": "Durante el desarme",
+    "parrafos": [
+     "El reloj solo lo ve el Desarmador: cántelo seguido, y los errores también.",
+     "Deletreen todo lo que pueda confundirse. Pónganle nombre a los símbolos raros.",
+     "Si alguien recarga la página, la bomba sigue donde estaba y el reloj no se detuvo."
+    ]
+   },
+   {
+    "titulo": "Fin",
+    "parrafos": [
+     "Si el tiempo llega a cero o se acumulan demasiados errores, la bomba explota. No hay reintento: se pide una bomba nueva."
+    ]
+   }
+  ]
  }
 }
