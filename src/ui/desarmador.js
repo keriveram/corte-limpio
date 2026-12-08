@@ -15,6 +15,8 @@ import { pedirWakeLock, soltarWakeLock, botonPantallaCompleta } from './disposit
 import { ajustes } from './ajustes.js';
 import { modulo } from '../modulos/registro.js';
 
+const SONIDO_PELIGRO = { apagon: 'apagon', tunel: 'tunel', estatica: 'estatica', interferencia: 'estatica', vibracion: 'vibracion', alarma: 'alarmaBoveda', escarcha: 'escarcha', papeleo: 'hoja', oscuridad: 'rele' };
+
 /** @param {HTMLElement} raiz @param {any} app */
 export function montarDesarmador(raiz, app) {
   const partida = app.partida;
@@ -34,7 +36,7 @@ export function montarDesarmador(raiz, app) {
   raiz.append(raizJuego);
 
   const lienzo = new Lienzo(zonaLienzo);
-  const escena = new Escena(lienzo, { daltonico: ajustes.daltonico, expediente: exp, efectos: ajustes.efectos });
+  const escena = new Escena(lienzo, { daltonico: ajustes.daltonico, expediente: exp, efectos: ajustes.efectos, peligros: ajustes.peligros });
   window.__escena = escena; // pruebas de humo
   let vivo = true;
   let ultimoSeg = -1;
@@ -97,8 +99,16 @@ export function montarDesarmador(raiz, app) {
     ev.preventDefault();
     lienzo.canvas.setPointerCapture?.(ev.pointerId);
     const { x, y } = lienzo.aInterno(ev);
-    const hit = escena.impacto(partida, x, y);
+    escena.foco = { x, y };
     const ahora = Date.now();
+    // Peligros persistentes: una hoja encima se quita con un toque; la escarcha se frota.
+    const pz = partida.fin ? null : escena.toquePeligro(partida, x, y);
+    if (pz) {
+      if (pz === 'hoja') sonar('hoja'); else { escena.frotar(partida, x, y); sonar('escarcha'); }
+      toques.set(ev.pointerId, { x0: x, y0: y, hit: null, t0: ahora, peligro: true, frotando: pz === 'escarcha' });
+      return;
+    }
+    const hit = escena.impacto(partida, x, y);
     const info = { x0: x, y0: y, hit, t0: ahora };
     if (hit && hit.tipo === 'zona' && !partida.fin) {
       const r = aplicarAccion(partida, hit.uid, hit.zona, { tipo: 'abajo' }, ahora);
@@ -107,10 +117,18 @@ export function montarDesarmador(raiz, app) {
     }
     toques.set(ev.pointerId, info);
   });
+  lienzo.canvas.addEventListener('pointermove', (ev) => {
+    const info = toques.get(ev.pointerId);
+    if (!info) return;
+    const { x, y } = lienzo.aInterno(ev);
+    escena.foco = { x, y };
+    if (info.frotando && escena.frotar(partida, x, y) && Date.now() - (info.ultSonido || 0) > 160) { info.ultSonido = Date.now(); sonar('escarcha'); }
+  });
   const soltar = (ev, tipo) => {
     const info = toques.get(ev.pointerId);
     if (!info) return;
     toques.delete(ev.pointerId);
+    if (info.peligro) return;
     const { x, y } = lienzo.aInterno(ev);
     const ahora = Date.now();
     const hit = info.hit;
@@ -164,6 +182,7 @@ export function montarDesarmador(raiz, app) {
       pitando = ms > 0;
     } else pitando = false;
     escena.dibujar(partida, ahora, codigo);
+    if (escena.nuevoPeligro) { sonar(SONIDO_PELIGRO[escena.nuevoPeligro] || 'rele'); escena.nuevoPeligro = null; }
     if (partida.fin && !finMostrado) { finMostrado = true; terminar(); return; }
     requestAnimationFrame(bucle);
   };

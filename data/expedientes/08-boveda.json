@@ -21,8 +21,8 @@
  },
  "ambiente": "boveda",
  "peligro": {
-  "tipo": "ninguno",
-  "nombre": "Silencio",
+  "tipo": "alarma",
+  "nombre": "Alarma",
   "frecuencia": [
    0,
    1,

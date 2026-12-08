@@ -21,8 +21,8 @@
  },
  "ambiente": "notaria",
  "peligro": {
-  "tipo": "ninguno",
-  "nombre": "Silencio",
+  "tipo": "papeleo",
+  "nombre": "Papeleo",
   "frecuencia": [
    0,
    1,

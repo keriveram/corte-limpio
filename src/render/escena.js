@@ -8,6 +8,7 @@ import { codigoVerificacion } from '../core/verificacion.js';
 import { t as tx } from '../i18n/i18n.js';
 import { dibujarPuerto, dibujarFigura, dibujarCandado, sieteSegmentos } from './dibujos.js';
 import { dibujarFondo } from './fondos.js';
+import { peligroActivo, sacudida, dibujarPeligro, manchaEscarcha, dibujarEscarcha, hojaPapel, dibujarHoja, CELDA } from './peligros.js';
 
 export const CARAS = ['frente', 'derecha', 'atras', 'izquierda'];
 const MOD = 128, GAP = 4, PAD = 6, HUD = 18;
@@ -22,6 +23,67 @@ export class Escena {
     this.temblor = 0;
     this.opciones = opciones; // { daltonico, expediente, efectos }
     this.destello = 0;
+    // Peligros del escenario
+    this.peligro = null;
+    this.nuevoPeligro = null;
+    this.peligrosVistos = new Set();
+    this.escarcha = new Map(); // uid → Set de celdas tapadas
+    this.hojas = [];
+    this.foco = null;
+  }
+
+  /** Peligros persistentes: ¿el toque cae sobre una hoja o sobre escarcha? (se lo come el peligro) */
+  toquePeligro(partida, x, y) {
+    for (let i = this.hojas.length - 1; i >= 0; i--) {
+      const h = this.hojas[i];
+      if (x >= h.x && x < h.x + h.w && y >= h.y && y < h.y + h.h) { this.hojas.splice(i, 1); return 'hoja'; }
+    }
+    const c = this.celdaEscarcha(partida, x, y);
+    if (c) return 'escarcha';
+    return null;
+  }
+
+  celdaEscarcha(partida, x, y) {
+    if (!this.zoom) return null;
+    const celdas = this.escarcha.get(this.zoom);
+    if (!celdas || !celdas.size) return null;
+    const { z, ox, oy } = this.geomZoom();
+    const lx = Math.floor((x - ox) / z / CELDA), ly = Math.floor((y - oy) / z / CELDA);
+    if (lx < 0 || ly < 0 || lx >= 16 || ly >= 16) return null;
+    return celdas.has(ly * 16 + lx) ? { celdas, lx, ly } : null;
+  }
+
+  /** Frotar la escarcha: borra las celdas cercanas al dedo. @returns {boolean} */
+  frotar(partida, x, y) {
+    if (!this.zoom) return false;
+    const celdas = this.escarcha.get(this.zoom);
+    if (!celdas) return false;
+    const { z, ox, oy } = this.geomZoom();
+    const lx = Math.floor((x - ox) / z / CELDA), ly = Math.floor((y - oy) / z / CELDA);
+    let borro = false;
+    for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) borro = celdas.delete((ly + dy) * 16 + (lx + dx)) || borro;
+    if (!celdas.size) this.escarcha.delete(this.zoom);
+    return borro;
+  }
+
+  actualizarPeligro(partida, ahora) {
+    const exp = this.opciones.expediente;
+    const pel = this.opciones.peligros === false ? null : peligroActivo(partida, exp, ahora);
+    this.peligro = pel;
+    if (!pel || this.peligrosVistos.has(pel.clave)) return;
+    this.peligrosVistos.add(pel.clave);
+    this.nuevoPeligro = pel.tipo;
+    if (pel.tipo === 'escarcha') {
+      const cand = modulosVisibles(partida).filter((m) => modulo(m.id).tipo === 'normal' && !m.estado.resuelto);
+      if (cand.length) {
+        const m = cand[pel.h % cand.length];
+        const previas = this.escarcha.get(m.uid) || new Set();
+        for (const c of manchaEscarcha(pel.h)) previas.add(c);
+        this.escarcha.set(m.uid, previas);
+      }
+    } else if (pel.tipo === 'papeleo' && this.hojas.length < 3) {
+      this.hojas.push(hojaPapel(pel.h, this.l.W, this.l.H, HUD));
+    }
   }
 
   get vertical() { return this.l.H >= this.l.W; }
@@ -96,6 +158,7 @@ export class Escena {
     const p = this.p, ctx = this.l.ctx;
     p.t = ahora;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    this.actualizarPeligro(partida, ahora);
     dibujarFondo(p, this.l.W, this.l.H, ahora, this.opciones.expediente);
     // Temblor de cámara
     let dx = 0, dy = 0;
@@ -103,9 +166,13 @@ export class Escena {
       const f = Math.floor((this.temblor - ahora) / 40);
       dx = (f % 3) - 1; dy = ((f >> 1) % 3) - 1;
     }
+    const [sx, sy] = sacudida(this.peligro, ahora);
+    dx += sx; dy += sy;
     if (this.zoom || this.vista === 'arriba') this.dibujarZoom(partida, ahora, dx, dy, codigoVerif);
     else this.dibujarCara(partida, ahora, dx, dy, codigoVerif);
     ctx.setTransform(1, 0, 0, 1, 0, 0);
+    dibujarPeligro(p, this.peligro, this.l.W, this.l.H, HUD, ahora, this.foco);
+    for (const h of this.hojas) dibujarHoja(p, h);
     this.dibujarHUD(partida, ahora);
     if (partida.fase === 'lectura') this.dibujarBloqueo(ahora);
   }
@@ -144,6 +211,7 @@ export class Escena {
         const ps = this.posSlot(m.slot);
         ctx.setTransform(g.s, 0, 0, g.s, g.ox + dx + ps.x * g.s, g.oy + dy + ps.y * g.s);
         modulo(m.id).dibujar(m.estado, p, ahora, this.ctxDibujo(partida, m, ahora));
+        if (this.escarcha.has(m.uid)) dibujarEscarcha(p, this.escarcha.get(m.uid), ahora);
       }
     } else if (this.vista === 'derecha') this.dibujarDerecha(partida, g);
     else if (this.vista === 'izquierda') this.dibujarIzquierda(partida, g);
@@ -167,6 +235,7 @@ export class Escena {
     } else {
       const def = modulo(obj.id);
       def.dibujar(obj.estado, p, ahora, { ...this.ctxDibujo(partida, obj, ahora), codigoVerif, bloqueada: def.tipo === 'tapa' && !capaResuelta(partida, obj.capa) });
+      if (this.escarcha.has(obj.uid)) dibujarEscarcha(p, this.escarcha.get(obj.uid), ahora);
     }
     ctx.setTransform(1, 0, 0, 1, 0, 0);
   }
