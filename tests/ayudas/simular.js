@@ -17,7 +17,7 @@ export function simularPartida({ exp, nivel, semilla, dif, edicion = '', pasoMs 
     for (const m of p.modulos.filter((x) => modulo(x.id).tipo === 'needy')) {
       const def = modulo(m.id);
       const pasos = def.solucionar(def.visible(m.estado), reglas.porModulo[m.id], p.bordes);
-      for (const paso of pasos) aplicarAccion(p, m.uid, paso.zona, paso.evento, (ahora += 200));
+      for (const paso of pasos) aplicarAccion(p, m.uid, paso.zona, paso.evento, (ahora += paso.esperaMs || 200));
     }
     const tapa = p.tapas.find((t) => t.capa === p.capaActual && !t.estado.resuelto && capaResuelta(p, t.capa));
     const pendientes = tapa ? [tapa] : modulosVisibles(p).filter((m) => !m.estado.resuelto && modulo(m.id).tipo !== 'needy');

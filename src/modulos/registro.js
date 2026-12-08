@@ -10,6 +10,7 @@ import resistencias from './resistencias/index.js';
 import telegrafo from './telegrafo/index.js';
 import combinacion from './combinacion/index.js';
 import valvula from './valvula/index.js';
+import condensador from './condensador/index.js';
 import nucleo from './nucleo/index.js';
 
 /**
@@ -43,6 +44,7 @@ export const MODULOS = [
   telegrafo,
   combinacion,
   valvula,
+  condensador,
   nucleo,
 ];
 

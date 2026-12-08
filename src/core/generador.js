@@ -77,8 +77,13 @@ export function generarPartida(o) {
   const neediesDisp = MODULOS.filter((m) => m.tipo === 'needy' && m.nivelMinimo <= o.nivel);
   const rngN = rng.hijo('needies');
   const nNeedies = neediesDisp.length ? rngN.rango(p.needies[0], p.needies[1]) : 0;
+  // Sin repetir tipo mientras alcancen (dos válvulas a la vez solo confunden).
   const idsNeedies = [];
-  for (let i = 0; i < nNeedies; i++) idsNeedies.push(rngN.elegir(neediesDisp).id);
+  let bolsaN = [];
+  for (let i = 0; i < nNeedies; i++) {
+    if (!bolsaN.length) bolsaN = rngN.barajar(neediesDisp.map((m) => m.id));
+    idsNeedies.push(bolsaN.pop());
+  }
 
   // Slots ocupados por needies (fijos en todas las capas).
   const usados = { frente: new Set([0]), atras: new Set() };

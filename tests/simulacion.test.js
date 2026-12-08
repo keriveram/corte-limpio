@@ -68,3 +68,24 @@ test('válvula: si nadie responde, cada vencimiento es un error', () => {
   aplicarAccion(p, v.uid, paso.zona, paso.evento, t2 + 500);
   assert.equal(p.errores, 1);
 });
+
+test('condensador: se llena solo y la palanca correcta lo vacía', () => {
+  let p, i = 0;
+  do { p = generarPartida({ exp: 2, nivel: 5, edicion: '', semillaBomba: 'con' + i++, dif }); } while (!p.modulos.some((m) => m.id === 'condensador'));
+  p.maxErrores = 99;
+  const c = p.modulos.find((m) => m.id === 'condensador');
+  iniciarLectura(p, 0); iniciarDesarme(p, 1000);
+  for (const o of p.modulos.filter((m) => m.id === 'valvula')) o.estado.siguienteEn = 1e15; // aislar
+  tick(p, 1000 + 20000 + 54000);
+  assert.equal(p.errores, 0);
+  tick(p, 1000 + 20000 + 56000);
+  assert.equal(p.errores, 1, 'al llenarse es un error');
+  tick(p, 1000 + 20000 + 56000 + 30000);
+  const def = modulo('condensador');
+  const pasos = def.solucionar(def.visible(c.estado), reglasDe(p).porModulo.condensador, p.bordes);
+  assert.equal(pasos.length, 2);
+  let t = 1000 + 20000 + 56000 + 30000;
+  for (const s of pasos) aplicarAccion(p, c.uid, s.zona, s.evento, (t += s.esperaMs || 100));
+  assert.ok(c.estado.carga < 50, 'descargado: ' + c.estado.carga);
+  assert.equal(p.errores, 1);
+});

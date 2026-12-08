@@ -129,7 +129,8 @@
   "nucleo": "Núcleo (interrogatorio)",
   "resistencias": "Banco de resistencias",
   "telegrafo": "Telégrafo",
-  "combinacion": "Cerradura de rodillos"
+  "combinacion": "Cerradura de rodillos",
+  "condensador": "Condensador"
  },
  "cables": {
   "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
@@ -605,5 +606,14 @@
   "p3": "Cuando quede una sola palabra, el Desarmador la forma en la franja roja y presiona ABRIR. Abrir con otra palabra es un error.",
   "alReves": "Si {borde}, la palabra se forma al revés: su última letra va en el primer rodillo (el de la izquierda).",
   "consejo": "Consejo: dicten rodillo por rodillo y descarten a medida que avanzan; muchas veces bastan tres rodillos."
+ },
+ "condensador": {
+  "izq": "IZQUIERDA (I)",
+  "der": "DERECHA (D)",
+  "intro": "El condensador se carga solo durante todo el desarme. Si el medidor llega arriba, es un error y vuelve a cero. No se desactiva nunca.",
+  "p1": "Para descargarlo, mantenga presionada la palanca {lado} hasta que el medidor baje.",
+  "p2": "Excepción: si {borde}, la palanca buena es la {lado}.",
+  "p3": "La palanca equivocada no causa error, pero lo carga tres veces más rápido.",
+  "nota": "Tarda casi un minuto en llenarse y unos seis segundos en vaciarse. Empieza a cargarse 20 segundos después de que arranque el reloj."
  }
 }
