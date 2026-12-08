@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:41 UTC
-Fase actual: F5 — terminada
+Última actualización: 2026-12-08 04:44 UTC
+Fase actual: F6 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -18,8 +18,9 @@ Fase actual: F5 — terminada
 - F4: fondos propios por expediente (pared, superficie y objeto del lugar en capa fija cacheada + detalles animados: luces del tren, vaho, osciloscopio, baliza, estrellas); módulo firma garantizado (exp. 5 resistencias, 6 telégrafo, 8 rodillos) desde su nivel mínimo; ornamentos del manual por expediente (cinta, etiqueta de frío, tiquete, sello notarial, cuadrícula, bitácora, remaches, perforado, estrellas) y parágrafos notariales con remisiones.
 - F5: postproceso desactivable (barrido, viñeta tramada, grano, aberración leve, bajón de luz); animaciones: alicate al cortar, tapa que sube al abrir capa, reflejo del LED en la carcasa; zumbido continuo del condensador; efectos apagados por defecto si el sistema pide menos movimiento.
 - F5: revisión de la lista 8.3 en todas las pantallas (sin degradados morados, sin vidrio, sin emojis: se quitó un símbolo de copo de nieve del adorno del manual; todo imita papel, placas y carpetas); sonidos de la sección 9 completos (tic doble en los últimos 30 s y acelerado por errores, corte, botón, tecla, error, resuelto, hoja, destornillador, tapa, condensador, válvula, Morse, explosión con corte y pitido, desactivada, ambientes).
+- F6: README completo con capturas (docs/img), GUIA_DE_USUARIO.md, docs/DISENO.md, docs/ARQUITECTURA.md, docs/AGREGAR_MODULO.md, docs/AGREGAR_EXPEDIENTE.md, docs/RUTA_LANZAMIENTO.md, CREDITOS.md y CHANGELOG.md.
 ## SIGUIENTE PASO EXACTO
-Empezar F6: README completo, GUIA_DE_USUARIO.md, docs/DISENO.md, docs/ARQUITECTURA.md, docs/AGREGAR_MODULO.md, docs/AGREGAR_EXPEDIENTE.md, docs/RUTA_LANZAMIENTO.md, CREDITOS.md y CHANGELOG.md.
+Extras de F6: impresión del manual (botón Imprimir en el menú del Indicador) y revisar récords locales en el informe; luego F7.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
