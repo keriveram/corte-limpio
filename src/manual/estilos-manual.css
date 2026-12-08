@@ -130,3 +130,4 @@
 .cabeza line { stroke: var(--tinta); stroke-width: 2.4; }
 .cabeza .relleno { fill: var(--tinta); }
 .lista-cabezas li { display: flex; align-items: center; gap: 8px; }
+.tabla--morse td:nth-child(2n) { letter-spacing: .2em; font-family: var(--maquina); }

@@ -57,7 +57,7 @@ export function recolectarRecuerdos(p) {
   for (const m of p.modulos) {
     const def = modulo(m.id);
     if (m.capa === 0 || def.tipo !== 'normal' || conteo[m.id] !== 1 || !m.estado.resuelto) continue;
-    for (const r of def.recuerdos(m.estado, rng.hijo(m.uid))) lista.push(r);
+    for (const r of def.recuerdos(m.estado, rng.hijo(m.uid), reglasDe(p).porModulo[m.id])) lista.push(r);
   }
   if (p.memoria.erroresAlAbrir2 != null) {
     lista.push({ clave: 'global.erroresCapa2', respuesta: String(p.memoria.erroresAlAbrir2), opciones: ['0', '1', '2', '3'] });

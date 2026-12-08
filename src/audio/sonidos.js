@@ -28,7 +28,7 @@ export const SONIDOS = {
     for (let i = 0; i < 7; i++) ruido({ dur: 0.025, vol: 0.25, filtro: 'bandpass', f: 3000 + (i % 3) * 400, q: 4, cuando: i * 0.05 });
   },
   tapa() { ruido({ dur: 0.5, vol: 0.3, filtro: 'bandpass', f: 600, f2: 1800, q: 1.5, ataque: 0.05 }); tono({ f: 80, tipo: 'triangle', dur: 0.3, vol: 0.2, cuando: 0.4 }); },
-  morse() { tono({ f: 700, tipo: 'sine', dur: 0.08, vol: 0.12 }); },
+  morse(ms = 80) { tono({ f: 700, tipo: 'sine', dur: ms / 1000, vol: 0.12 }); },
   valvula() { ruido({ dur: 0.6, vol: 0.18, filtro: 'highpass', f: 5000, ataque: 0.1 }); },
   condensador() { tono({ f: 120, tipo: 'sawtooth', dur: 0.2, vol: 0.05, f2: 180 }); },
   alarmaNeedy() { tono({ f: 1250, tipo: 'square', dur: 0.08, vol: 0.06 }); tono({ f: 1250, tipo: 'square', dur: 0.08, vol: 0.06, cuando: 0.16 }); },
@@ -52,9 +52,9 @@ export const SONIDOS = {
   },
 };
 
-export function sonar(nombre) {
+export function sonar(nombre, ...args) {
   const f = SONIDOS[nombre];
-  if (f && contexto()) { try { f(); } catch { /* audio no disponible */ } }
+  if (f && contexto()) { try { f(...args); } catch { /* audio no disponible */ } }
 }
 
 export { salidaEfectos };

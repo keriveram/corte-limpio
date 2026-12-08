@@ -40,6 +40,7 @@ export function montarDesarmador(raiz, app) {
   let ultimoSeg = -1;
   let confirmarListo = false;
   let finMostrado = false;
+  let pitando = false;
 
   const guardar = () => guardarPartida(partida);
 
@@ -154,6 +155,14 @@ export function montarDesarmador(raiz, app) {
       if (seg !== ultimoSeg) { ultimoSeg = seg; sonar(ms < 30000 ? 'ticDoble' : 'tic'); }
       raizJuego.classList.toggle('urgente', ms < 30000);
     }
+    // Pitidos del módulo ampliado (telégrafo): suena al encenderse cada tramo.
+    const mz = escena.zoom && partida.modulos.find((m) => m.uid === escena.zoom);
+    const defz = mz && modulo(mz.id);
+    if (defz && defz.pitido && !partida.fin) {
+      const ms = defz.pitido(mz.estado, ahora);
+      if (ms > 0 && !pitando) sonar('morse', ms);
+      pitando = ms > 0;
+    } else pitando = false;
     escena.dibujar(partida, ahora, codigo);
     if (partida.fin && !finMostrado) { finMostrado = true; terminar(); return; }
     requestAnimationFrame(bucle);

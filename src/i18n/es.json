@@ -127,7 +127,8 @@
   "tornillos": "Tapa con tornillos",
   "valvula": "Válvula",
   "nucleo": "Núcleo (interrogatorio)",
-  "resistencias": "Banco de resistencias"
+  "resistencias": "Banco de resistencias",
+  "telegrafo": "Telégrafo"
  },
  "cables": {
   "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
@@ -583,5 +584,17 @@
   "cifra": "Cifra",
   "multiplicador": "Multiplicador",
   "ohm": "Ley de Ohm: V = I · R. Por eso I = V / R. Voltios entre ohmios dan amperios."
+ },
+ "telegrafo": {
+  "intro": "Una lámpara repite una palabra en código Morse. Hay que sintonizar en el dial la frecuencia de esa palabra y presionar TX.",
+  "p1": "El Desarmador dicta la luz: «corto» (punto) o «largo» (raya). Entre letras la lámpara hace una pausa larga; al terminar la palabra, una pausa todavía más larga antes de repetirla.",
+  "p2": "Traduzca cada letra con la tabla Morse del apéndice y busque la palabra en esta lista.",
+  "p3": "Las flechas < y > mueven el dial de a 0,005 MHz. Con la frecuencia correcta en pantalla, presione TX. Transmitir en otra frecuencia es un error.",
+  "corrimiento": "Si {borde}, use la frecuencia de la fila siguiente de la lista (después de la última viene la primera).",
+  "palabra": "Palabra",
+  "frecuencia": "Frecuencia",
+  "nota": "Varias palabras empiezan igual: no se apresure a cortar la lectura.",
+  "apendiceTitulo": "Alfabeto Morse internacional",
+  "apendiceTxt": "• = punto (destello corto), ▬ = raya (destello largo, el triple del punto)."
  }
 }
