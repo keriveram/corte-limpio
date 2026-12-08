@@ -278,7 +278,16 @@
    "titulo": "Apéndice",
    "vacio": "Sin tablas adicionales para este nivel."
   },
-  "pie": "Fin del documento. Código {codigo}. Si llegó hasta aquí durante la lectura, bien hecho."
+  "pie": "Fin del documento. Código {codigo}. Si llegó hasta aquí durante la lectura, bien hecho.",
+  "paragrafo": "Parágrafo. {texto} (Artículo {n}°).",
+  "paragrafos": [
+   "Lo dispuesto en este artículo se entiende sin perjuicio de lo establecido en el artículo indicado, salvo que este disponga lo contrario",
+   "Cualquier corte efectuado sin consultar este artículo se tendrá por no hecho, aunque sus efectos sean irreversibles",
+   "El presente artículo deroga tácitamente las costumbres del Desarmador, en especial la de adivinar",
+   "Para efectos de este artículo, el silencio del Indicador no constituye aceptación",
+   "Lo no previsto aquí se resolverá según el artículo citado, y en su defecto, con mucha calma",
+   "La lectura en voz alta de este artículo hace las veces de notificación personal"
+  ]
  },
  "escena": {
   "noAbrir": "NO ABRIR",

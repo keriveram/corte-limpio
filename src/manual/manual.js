@@ -16,6 +16,12 @@ function rotulo(tono, n) {
   return t(k, { n });
 }
 
+/** Texto de una lista del diccionario, elegido de forma determinista. */
+function elegirTexto(clave, semilla) {
+  const lista = tr(clave) || [];
+  return lista.length ? lista[cyrb128(semilla)[1] % lista.length] : '';
+}
+
 /** Desvío determinista en [-1, 1] para trazos "a mano". */
 function crearJitter(semilla) {
   return (i) => {
@@ -92,7 +98,8 @@ export function generarManual(exp, nivel, edicion, expData) {
     secciones.push({ id, titulo });
     const filtro = censura && censura.modulos.includes(def.id) ? censura.filtroDe(def.id) : null;
     const aviso = reglas.extras.erratas.length ? `<p class="aviso-erratas">${t('erratas.recordatorio')}</p>` : '';
-    const cuerpo = def.paginaManual(base(def.id), { ...ctxManual, filtro }) + aviso;
+    const remision = tono === 'notarial' ? `<p class="paragrafo">${t('manual.paragrafo', { texto: elegirTexto('manual.paragrafos', reglas.semilla + def.id), n: 1 + (cyrb128(def.id + reglas.semilla)[0] % Math.max(1, n - 1)) })}</p>` : '';
+    const cuerpo = def.paginaManual(base(def.id), { ...ctxManual, filtro }) + remision + aviso;
     partes.push(`<section class="hoja" id="${id}"><h2><span class="rotulo">${rotulo(tono, n)}</span> ${titulo}</h2>${cuerpo}</section>`);
   }
 

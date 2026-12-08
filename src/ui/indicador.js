@@ -37,7 +37,7 @@ export function montarIndicador(raiz, app) {
 
   const pestanas = el('nav', { class: 'pestanas', 'aria-label': t('manual.indice') }, man.secciones.map((s) =>
     el('a', { href: '#' + s.id, class: 'pestana', 'data-ir': s.id }, s.titulo)));
-  const articulo = el('article', { class: 'manual', html: man.html });
+  const articulo = el('article', { class: 'manual manual--' + (expData?.manual?.ornamento || 'liso') + ' manual--tono-' + (expData?.manual?.tono || 'seco'), html: man.html });
 
   // ---- Bloc de notas
   const area = el('textarea', { class: 'bloc__area', id: 'bloc', rows: '8', placeholder: t('ind.notasPista') });

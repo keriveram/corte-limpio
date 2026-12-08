@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:36 UTC
-Fase actual: F4 — en curso
+Última actualización: 2026-12-08 04:39 UTC
+Fase actual: F4 — terminada
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -15,8 +15,9 @@ Fase actual: F4 — en curso
 - F3: fe de erratas (niveles 4–5: 1 o 2 correcciones en una página posterior que cambian la regla vigente de resistencias, telégrafo, condensador, válvula o pulsador) y censura con cifrado César (1 o 2 módulos, máx. 2 párrafos cada uno; página con la clave y tira del alfabeto).
 - F3: dificultades.json confirmado con la tabla de la sección 6 (carga dentro de rango en los 5 niveles, s_nivel decreciente, aceleración ×1,15/×1,25) y docs/BALANCE.md con tabla, mediciones de 600 bombas por nivel y guía de recalibración; script tests/ayudas/medir-balance.mjs.
 - F4: peligros del escenario en src/render/peligros.js (apagón, escarcha que se frota, túnel, papeleo que se quita con un toque, interferencia, estática, vibración, alarma, oscuridad con linterna en el último toque); deterministas por (bomba, ventana de 20 s), nunca en los primeros 20 s, frecuencia por nivel desde el JSON; sonido propio; desactivables en Ajustes.
+- F4: fondos propios por expediente (pared, superficie y objeto del lugar en capa fija cacheada + detalles animados: luces del tren, vaho, osciloscopio, baliza, estrellas); módulo firma garantizado (exp. 5 resistencias, 6 telégrafo, 8 rodillos) desde su nivel mínimo; ornamentos del manual por expediente (cinta, etiqueta de frío, tiquete, sello notarial, cuadrícula, bitácora, remaches, perforado, estrellas) y parágrafos notariales con remisiones.
 ## SIGUIENTE PASO EXACTO
-Fondos propios por expediente en src/render/fondos.js (pared y superficie de mesa según el escenario) y módulo firma garantizado en el generador cuando el nivel lo permite.
+Empezar F5: postproceso desactivable (líneas de barrido, viñeta, grano, aberración cromática leve) en src/render/postproceso.js, aplicado al final de Escena.dibujar.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -54,5 +55,6 @@ Fondos propios por expediente en src/render/fondos.js (pared y superficie de mes
 - Erratas: la página del módulo muestra la regla original y cada página de módulo recuerda revisar la Fe de erratas (en todas, para no delatar cuáles cambian).
 - Nivel 4: la carga siempre da 16 porque sus 9 módulos agotan el catálogo de 9 tipos normales antes de repetir; se deja así (cambia solo al sumar módulos).
 - Notaría y bóveda no tenían peligro: se les dio 'papeleo' (hojas que caen sobre la bomba) y 'alarma' (baliza roja que tiñe los colores), para cumplir 'cada expediente tiene un peligro propio'.
+- El módulo firma se pasa al generador como opción (firma) desde el JSON del expediente; el generador sigue siendo puro.
 ## Problemas conocidos
 - Ninguno todavía.

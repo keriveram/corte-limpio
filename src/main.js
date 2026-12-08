@@ -61,7 +61,7 @@ const app = {
     const e = app.estado;
     const dif = app.datos.dif.niveles.find((n) => n.nivel === e.nivel);
     if (e.rol === 'desarmador') {
-      app.partida = generarPartida({ exp: e.exp, nivel: e.nivel, edicion: e.edicion || '', semillaBomba: nuevaSemillaBomba(), personalizada: e.personalizada, dif: app.datos.dif });
+      app.partida = generarPartida({ exp: e.exp, nivel: e.nivel, edicion: e.edicion || '', semillaBomba: nuevaSemillaBomba(), personalizada: e.personalizada, dif: app.datos.dif, firma: app.datos.expedientes.find((x) => x.numero === e.exp)?.moduloFirma || null });
       iniciarLectura(app.partida, Date.now());
       guardarPartida(app.partida);
       app.ir('desarmador');

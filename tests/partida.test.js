@@ -97,3 +97,16 @@ test('errores: al llegar al límite, explota', () => {
   }
   tick(p, t + 1);
 });
+
+test('módulo firma: aparece siempre que el nivel lo permite', () => {
+  for (const [exp, firma] of [[5, 'resistencias'], [6, 'telegrafo'], [8, 'combinacion']]) {
+    for (let nivel = 3; nivel <= 5; nivel++) {
+      for (let i = 0; i < 30; i++) {
+        const p = generarPartida({ exp, nivel, edicion: '', semillaBomba: 'firma' + i, dif, firma });
+        assert.ok(p.modulos.some((m) => m.id === firma), `${firma} en exp ${exp} nivel ${nivel}`);
+      }
+    }
+    const p1 = generarPartida({ exp, nivel: 1, edicion: '', semillaBomba: 'firma', dif, firma });
+    assert.ok(!p1.modulos.some((m) => m.id === firma), 'no antes de su nivel mínimo');
+  }
+});

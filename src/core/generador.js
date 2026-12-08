@@ -30,14 +30,17 @@ export function calcularTiempo(carga, p, capas, conNucleo) {
 }
 
 /** Elige los tipos de módulo para la bomba. */
-export function elegirModulos(rng, nivel, cantidad, p) {
+export function elegirModulos(rng, nivel, cantidad, p, firma = null) {
   const pool = MODULOS.filter((m) => m.tipo === 'normal' && m.nivelMinimo <= nivel);
+  const conFirma = firma && pool.some((m) => m.id === firma) ? firma : null;
   let mejor = null;
   for (let intento = 0; intento < 60; intento++) {
     const elegidos = [];
     // Asegurar al menos un módulo propio del nivel, si existe.
-    const nuevos = pool.filter((m) => m.nivelMinimo === nivel);
-    if (nuevos.length && cantidad > 1) elegidos.push(rng.elegir(nuevos).id);
+    // El módulo firma del expediente aparece siempre que el nivel lo permita.
+    if (conFirma) elegidos.push(conFirma);
+    const nuevos = pool.filter((m) => m.nivelMinimo === nivel && m.id !== conFirma);
+    if (nuevos.length && cantidad > elegidos.length + 1) elegidos.push(rng.elegir(nuevos).id);
     let bolsa = [];
     // Como mucho maxRep módulos del mismo tipo (2, o más si el catálogo es corto).
     const maxRep = Math.max(2, Math.ceil(cantidad / pool.length));
@@ -61,7 +64,7 @@ function repartirEnCapas(n, capas) {
 }
 
 /**
- * @param {{exp:number, nivel:number, edicion:string, semillaBomba:string, personalizada?:any, dif:any}} o
+ * @param {{exp:number, nivel:number, edicion:string, semillaBomba:string, personalizada?:any, dif:any, firma?:string|null}} o
  */
 export function generarPartida(o) {
   const edicion = normalizarEdicion(o.edicion);
@@ -69,7 +72,7 @@ export function generarPartida(o) {
   const reglas = construirReglas(o.exp, o.nivel, edicion);
   const rng = new Rng('CL|bomba|' + o.semillaBomba);
   const bordes = generarBordes(rng.hijo('bordes'));
-  const { ids, carga } = elegirModulos(rng.hijo('modulos'), o.nivel, p.modulos, p);
+  const { ids, carga } = elegirModulos(rng.hijo('modulos'), o.nivel, p.modulos, p, o.firma || null);
   const capas = Math.max(1, Math.min(p.capas, ids.length));
   const conNucleo = !!p.nucleo && MODULOS.some((m) => m.id === 'nucleo');
 
