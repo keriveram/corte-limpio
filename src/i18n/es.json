@@ -126,7 +126,8 @@
   "laberinto": "Laberinto ciego",
   "tornillos": "Tapa con tornillos",
   "valvula": "Válvula",
-  "nucleo": "Núcleo (interrogatorio)"
+  "nucleo": "Núcleo (interrogatorio)",
+  "resistencias": "Banco de resistencias"
  },
  "cables": {
   "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
@@ -563,5 +564,24 @@
    "telegrafo.palabra": "La palabra del telégrafo.",
    "combinacion.palabra": "La palabra de la cerradura de rodillos."
   }
+ },
+ "resistencias": {
+  "intro": "Tres resistencias en serie, un voltaje impreso y cuatro bornes (A, B, C, D). Hay que puentear exactamente un borne.",
+  "p1": "Lea las bandas de cada resistencia: primera cifra, segunda cifra, multiplicador. La cuarta banda (dorada) no importa.",
+  "p2": "Sume las tres resistencias (están en serie): R = R₁ + R₂ + R₃, en ohmios.",
+  "p3": "Calcule la corriente I = V / R y pásela a miliamperios (1 A = 1000 mA). Con una estimación basta: la bomba nunca queda cerca de un límite de la tabla.",
+  "doble": "Si {borde}, use el doble del voltaje impreso.",
+  "corriente": "Corriente (mA)",
+  "terminal": "Borne a puentear",
+  "menosDe": "menos de {x}",
+  "entre": "de {x} a {y}",
+  "desde": "{x} o más",
+  "ejemplo": "Ejemplo: bandas café-negro-rojo (1000 Ω), rojo-negro-café (200 Ω) y amarillo-negro-café (400 Ω) suman 1600 Ω. Con 12 V: 12 / 1600 = 0,0075 A = 7,5 mA.",
+  "apendiceTitulo": "Código de colores de resistencias",
+  "apendiceTxt": "Cifra de cada color. El multiplicador usa la misma tabla: café ×10, rojo ×100.",
+  "color": "Color",
+  "cifra": "Cifra",
+  "multiplicador": "Multiplicador",
+  "ohm": "Ley de Ohm: V = I · R. Por eso I = V / R. Voltios entre ohmios dan amperios."
  }
 }

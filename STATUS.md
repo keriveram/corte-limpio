@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:20 UTC
-Fase actual: F2 — Profundidad (terminada)
+Última actualización: 2026-12-08 04:23 UTC
+Fase actual: F3 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -8,8 +8,9 @@ Fase actual: F2 — Profundidad (terminada)
 - F1: interfaz completa (selección, verificación, lectura, desarmador con lienzo pixelado y zoom, indicador con manual navegable, informe, ajustes, cómo jugar), sonidos básicos y ambientes, pruebas de determinismo/persistencia/balance.
 - F2: módulos homofonos, registro_etapas, laberinto, tornillos (tapa entre capas), valvula (needy), núcleo con recuerdos; simulación de partidas completas por nivel.
 - F2 terminada: niveles 1 a 3 completos y jugables (capas, tapa, válvula, núcleo), revisados en navegador.
+- F3: módulo Banco de resistencias (código de colores, serie, ley de Ohm, borne por rango; apéndice con tabla de colores; recuerdo de voltaje; bornes equilibrados).
 ## SIGUIENTE PASO EXACTO
-Empezar F3: crear src/modulos/resistencias/ (reglas.js, manual.js, vista.js, index.js) con código de colores, voltaje y tabla de corriente→terminal; registrarlo en src/modulos/registro.js.
+Crear src/modulos/telegrafo/ (Morse con palabras en español y frecuencias en un dial; firma del exp. 6) y registrarlo en src/modulos/registro.js.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -38,5 +39,6 @@ Empezar F3: crear src/modulos/resistencias/ (reglas.js, manual.js, vista.js, ind
 - Válvula: primera activación a los 50 s del desarme, 35 s para responder, descansos de 40 a 70 s; tiempos en reloj real (no se aceleran con errores).
 - Tornillos: orden por tipo de cabeza (prioridad del manual) y desempate en sentido horario desde una esquina, antihorario si se cumple una condición de bordes. Se ven arriba, con la calcomanía de verificación.
 - Registro de etapas: un error reinicia en la etapa 1 con números nuevos (derivados de la semilla de la instancia y el número de intento).
+- Resistencias: la instancia se genera con al menos 15 % de margen respecto a cualquier límite de la tabla, para que una estimación mental baste; el rango objetivo se sortea primero para que los 4 bornes salgan con igual frecuencia.
 ## Problemas conocidos
 - Ninguno todavía.

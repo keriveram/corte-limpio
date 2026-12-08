@@ -6,6 +6,7 @@ import homofonos from './homofonos/index.js';
 import registroEtapas from './registro_etapas/index.js';
 import laberinto from './laberinto/index.js';
 import tornillos from './tornillos/index.js';
+import resistencias from './resistencias/index.js';
 import valvula from './valvula/index.js';
 import nucleo from './nucleo/index.js';
 
@@ -36,6 +37,7 @@ export const MODULOS = [
   registroEtapas,
   laberinto,
   tornillos,
+  resistencias,
   valvula,
   nucleo,
 ];
