@@ -1,0 +1,21 @@
+{
+  "app": {
+    "titulo": "CORTE LIMPIO",
+    "frase": "Una caja, un reloj y alguien al otro lado de la línea leyendo despacio.",
+    "aviso": "Se juega en llamada. Uno desarma, el otro lee.",
+    "empezar": "Empezar",
+    "comoJugar": "Cómo jugar",
+    "ajustes": "Ajustes",
+    "version": "Reglas v{reglas} · app {app}",
+    "cargando": "Cargando...",
+    "atras": "Atrás",
+    "menu": "Menú"
+  },
+  "rol": {
+    "titulo": "¿Qué te toca?",
+    "desarmador": "DESARMADOR",
+    "desarmadorDesc": "Ves la bomba y el reloj. Tocas, cortas, giras. No tienes manual.",
+    "indicador": "INDICADOR",
+    "indicadorDesc": "Tienes el manual. Nunca ves la bomba. Lees, preguntas, ordenas."
+  }
+}
