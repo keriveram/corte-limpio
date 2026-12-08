@@ -41,7 +41,36 @@ export function ctxModulo(p, m, ahora) {
     ahora,
     errores: p.errores,
     partida: p,
+    recuerdos: () => recolectarRecuerdos(p),
   };
+}
+
+/**
+ * Hechos de la partida para el núcleo: los de cada módulo resuelto (si su tipo aparece una sola vez,
+ * para que la pregunta no sea ambigua) más algunos globales.
+ */
+export function recolectarRecuerdos(p) {
+  const rng = rngPartida(p, 'recuerdos');
+  const conteo = {};
+  for (const m of p.modulos) if (m.capa > 0) conteo[m.id] = (conteo[m.id] || 0) + 1;
+  const lista = [];
+  for (const m of p.modulos) {
+    const def = modulo(m.id);
+    if (m.capa === 0 || def.tipo !== 'normal' || conteo[m.id] !== 1 || !m.estado.resuelto) continue;
+    for (const r of def.recuerdos(m.estado, rng.hijo(m.uid))) lista.push(r);
+  }
+  if (p.memoria.erroresAlAbrir2 != null) {
+    lista.push({ clave: 'global.erroresCapa2', respuesta: String(p.memoria.erroresAlAbrir2), opciones: ['0', '1', '2', '3'] });
+  }
+  const primero = p.ordenResueltos.map((u) => p.modulos.find((m) => m.uid === u)).find((m) => m && modulo(m.id).tipo === 'normal');
+  if (primero) {
+    const nombres = [];
+    for (const m of p.modulos) { const n = modulo(m.id).nombre; if (modulo(m.id).tipo === 'normal' && !nombres.includes(n)) nombres.push(n); }
+    const correcto = modulo(primero.id).nombre;
+    const otros = rng.hijo('primero').barajar(nombres.filter((n) => n !== correcto)).slice(0, 3);
+    lista.push({ clave: 'global.primero', respuesta: correcto, opciones: rng.hijo('primero2').barajar([correcto, ...otros]), traducir: 'modulosCorto.' });
+  }
+  return lista;
 }
 
 export function modulosVisibles(p) {

@@ -1,13 +1,14 @@
 # STATUS
-Última actualización: 2026-12-08 04:13 UTC
-Fase actual: F1 — Partida mínima jugable
+Última actualización: 2026-12-08 04:19 UTC
+Fase actual: F2 — Profundidad
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
 - F1: bordes, condiciones, módulos cables/pulsador/glifos (reglas, manual, vista), generador de bombas, motor de partida (reloj absoluto, errores, capas), persistencia y prueba de equidad.
 - F1: interfaz completa (selección, verificación, lectura, desarmador con lienzo pixelado y zoom, indicador con manual navegable, informe, ajustes, cómo jugar), sonidos básicos y ambientes, pruebas de determinismo/persistencia/balance.
+- F2: módulos homofonos, registro_etapas, laberinto, tornillos (tapa entre capas), valvula (needy), núcleo con recuerdos; simulación de partidas completas por nivel.
 ## SIGUIENTE PASO EXACTO
-Cerrar F1: probar explosión por tiempo y por errores en navegador (scratchpad jugar.cjs), luego empezar F2 con el módulo homofonos (src/modulos/homofonos/).
+Revisar en navegador (scratchpad jugar.cjs con nivel 3) los módulos de F2 y sus páginas de manual; corregir lo visual; luego cerrar F2 y empezar F3 con resistencias.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
@@ -31,5 +32,10 @@ Cerrar F1: probar explosión por tiempo y por errores en navegador (scratchpad j
 - El Indicador ve un cronómetro de referencia que cuenta hacia arriba desde el fin de la lectura (no conoce el tiempo total de la bomba, que depende de los módulos que salieron).
 - La partida del Desarmador y el estado del Indicador se guardan en localStorage; al abrir la página se retoma directamente lo que estaba en curso.
 - Instantáneas del manual en tests/instantaneas/manuales.json; en desarrollo se regeneran con CL_ACTUALIZAR_INSTANTANEAS=1 (VERSION_REGLAS sigue en 1 hasta el primer lanzamiento).
+- Núcleo: muestra un código (R-xx) y opciones; la pregunta está en el manual. Así el Indicador participa y la lectura previa (página 'Qué anotar') importa.
+- Núcleo: no pregunta por un tipo de módulo que aparezca dos veces en la bomba (evita ambigüedad).
+- Válvula: primera activación a los 50 s del desarme, 35 s para responder, descansos de 40 a 70 s; tiempos en reloj real (no se aceleran con errores).
+- Tornillos: orden por tipo de cabeza (prioridad del manual) y desempate en sentido horario desde una esquina, antihorario si se cumple una condición de bordes. Se ven arriba, con la calcomanía de verificación.
+- Registro de etapas: un error reinicia en la etapa 1 con números nuevos (derivados de la semilla de la instancia y el número de intento).
 ## Problemas conocidos
 - Ninguno todavía.

@@ -2,6 +2,12 @@
 import cables from './cables/index.js';
 import pulsador from './pulsador/index.js';
 import glifos from './glifos/index.js';
+import homofonos from './homofonos/index.js';
+import registroEtapas from './registro_etapas/index.js';
+import laberinto from './laberinto/index.js';
+import tornillos from './tornillos/index.js';
+import valvula from './valvula/index.js';
+import nucleo from './nucleo/index.js';
 
 /**
  * @typedef {Object} DefinicionModulo
@@ -26,6 +32,12 @@ export const MODULOS = [
   cables,
   pulsador,
   glifos,
+  homofonos,
+  registroEtapas,
+  laberinto,
+  tornillos,
+  valvula,
+  nucleo,
 ];
 
 export const porId = Object.fromEntries(MODULOS.map((m) => [m.id, m]));

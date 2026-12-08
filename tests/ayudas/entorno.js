@@ -18,8 +18,9 @@ export function jugarModulo(def, estado, reglas, bordes, extra = {}) {
   const vis = def.visible(estado);
   if (def.id === 'pulsador') vis.colorTiraReal = estado.colorTira;
   if (extra.preparar) extra.preparar(vis, estado);
-  const pasos = def.solucionar(vis, reglas, bordes);
   let errores = 0, ultimo = 'nada';
+  let pasos = def.solucionar(vis, reglas, bordes, extra.partida);
+  for (let vuelta = 0; vuelta < 40; vuelta++) {
   for (const paso of pasos) {
     ahora += paso.esperaMs || 10;
     const texto = paso.relojConDigito != null ? `00:0${paso.relojConDigito}` : '05:55';
@@ -28,6 +29,10 @@ export function jugarModulo(def, estado, reglas, bordes, extra = {}) {
     if (r.estado) estado = r.estado;
     if (r.resultado === 'error') errores++;
     ultimo = r.resultado;
+  }
+  if (!def.multietapa || ultimo === 'resuelto' || errores) break;
+  const v2 = def.visible(estado);
+  pasos = def.solucionar(v2, reglas, bordes, extra.partida);
   }
   return { ok: ultimo === 'resuelto' && errores === 0, errores, ultimo };
 }

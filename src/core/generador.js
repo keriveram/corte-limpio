@@ -121,6 +121,7 @@ export function generarPartida(o) {
     carga,
     tiempoTotalMs: calcularTiempo(carga, p, capas, conNucleo) * 1000,
     maxErrores: p.errores,
+    preguntasNucleo: p.preguntasNucleo || 0,
     aceleracionPermil: p.aceleracionPermil,
     lecturaMs: p.lecturaSeg * 1000,
     lectura: null,

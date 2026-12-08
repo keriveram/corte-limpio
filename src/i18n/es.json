@@ -56,6 +56,12 @@
    "arribaDer": "arriba a la derecha",
    "abajoIzq": "abajo a la izquierda",
    "abajoDer": "abajo a la derecha"
+  },
+  "posCorta": {
+   "arribaIzq": "ARRIBA IZQ.",
+   "arribaDer": "ARRIBA DER.",
+   "abajoIzq": "ABAJO IZQ.",
+   "abajoDer": "ABAJO DER."
   }
  },
  "puertos": {
@@ -114,7 +120,13 @@
  "modulos": {
   "cables": "Cableado",
   "pulsador": "Pulsador",
-  "glifos": "Teclado de glifos"
+  "glifos": "Teclado de glifos",
+  "homofonos": "Pantalla de homófonos",
+  "registro": "Registro de etapas",
+  "laberinto": "Laberinto ciego",
+  "tornillos": "Tapa con tornillos",
+  "valvula": "Válvula",
+  "nucleo": "Núcleo (interrogatorio)"
  },
  "cables": {
   "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
@@ -423,5 +435,132 @@
     ]
    }
   ]
+ },
+ "modulosCorto": {
+  "cables": "CABLEADO",
+  "pulsador": "PULSADOR",
+  "glifos": "GLIFOS",
+  "homofonos": "HOMÓFONOS",
+  "registro": "REGISTRO",
+  "laberinto": "LABERINTO",
+  "resistencias": "RESISTENCIAS",
+  "telegrafo": "TELÉGRAFO",
+  "combinacion": "RODILLOS",
+  "tornillos": "TAPA",
+  "valvula": "VÁLVULA",
+  "nucleo": "NÚCLEO",
+  "condensador": "CONDENSADOR"
+ },
+ "homofonos": {
+  "intro": "Una pantalla con una palabra y seis botones con palabras. Hay 3 etapas (4 en los niveles 4 y 5); las lucecitas de la derecha cuentan las superadas. Cuidado: muchas palabras suenan igual y se escriben distinto. Haga que el Desarmador deletree.",
+  "paso1": "Paso 1. ¿Qué botón leer?",
+  "paso1txt": "Busque la palabra de la pantalla, exactamente como está escrita (tildes incluidas). La tabla dice qué botón debe leerle el Desarmador.",
+  "paso2": "Paso 2. ¿Cuál presionar?",
+  "paso2txt": "Busque la palabra de ese botón en la columna izquierda. Recorra su lista de izquierda a derecha: presione el primer botón cuya palabra aparezca en la lista.",
+  "pantalla": "Pantalla",
+  "lea": "Lea el botón",
+  "boton": "Botón leído",
+  "lista": "Lista (en orden)",
+  "vacia": "(pantalla vacía)",
+  "dosPalabras": "(dos palabras)",
+  "pos": {
+   "arribaIzq": "arriba izquierda",
+   "arribaDer": "arriba derecha",
+   "medioIzq": "medio izquierda",
+   "medioDer": "medio derecha",
+   "abajoIzq": "abajo izquierda",
+   "abajoDer": "abajo derecha"
+  },
+  "consejo": "Deletreen con palabras: «VAYA con V de vaca y Y griega». No supongan la ortografía por el sonido."
+ },
+ "registro": {
+  "intro": "Una pantalla con un número del 1 al 4 y cuatro botones numerados debajo. Son 5 etapas. Cada etapa depende de lo que se presionó antes: anoten en cada etapa la posición y la etiqueta del botón presionado.",
+  "posiciones": "Posición: de izquierda a derecha, 1 a 4. Etiqueta: el número impreso en el botón.",
+  "colEtapa": "Etapa",
+  "colPantalla": "Pantalla {d}",
+  "etapa": "Etapa {n}",
+  "r": {
+   "posicion": "posición {k}",
+   "etiqueta": "etiqueta {k}",
+   "posicionDe": "misma posición que en la etapa {e}",
+   "etiquetaDe": "misma etiqueta que en la etapa {e}"
+  },
+  "error": "Un error devuelve el módulo a la etapa 1, con números nuevos. Borren lo anotado.",
+  "consejo": "Anoten así: «E1: pos 3, etiq 2». El bloc de notas está arriba, en «Notas»."
+ },
+ "laberinto": {
+  "intro": "Una rejilla de 6×6 con un cuadro blanco (el Desarmador), un triángulo rojo (la meta) y dos anillos. Las paredes no se ven en la bomba: solo en este manual.",
+  "marcas": "Los dos anillos dicen cuál de los nueve mapas es. Guíe al Desarmador con las flechas (arriba, abajo, izquierda, derecha) hasta el triángulo.",
+  "error": "Chocar contra una pared o contra el borde es un error, y el cuadro no se mueve.",
+  "mapa": "Mapa {n}",
+  "consejo": "Cuenten filas y columnas del 1 al 6, desde la esquina de arriba a la izquierda: «anillo en fila 2, columna 5»."
+ },
+ "tornillos": {
+  "intro": "La tapa de arriba tiene de 4 a 6 tornillos. Solo se pueden quitar cuando todos los módulos de la capa están resueltos (antes aparece SELLADA). Quitar uno fuera de orden es un error.",
+  "paso1": "Paso 1. Por tipo de cabeza, en este orden",
+  "paso2": "Paso 2. Empates",
+  "empate": "Si hay varios tornillos con el mismo tipo de cabeza, recórralos en sentido horario empezando por la {esquina}.",
+  "anti": "Excepción: si {borde}, recórralos en sentido antihorario (desde la misma esquina).",
+  "error": "La tapa se mira desde arriba, con el frente de la bomba hacia abajo.",
+  "esquina": {
+   "0": "esquina superior izquierda",
+   "2": "esquina superior derecha",
+   "4": "esquina inferior derecha",
+   "6": "esquina inferior izquierda"
+  },
+  "cabeza": {
+   "ranura": "ranura (una raya)",
+   "cruz": "cruz",
+   "estrella": "estrella",
+   "hexagono": "hexágono",
+   "cuadrado": "cuadrado"
+  }
+ },
+ "valvula": {
+  "intro": "Cada cierto tiempo la válvula muestra un código y la aguja empieza a subir. Hay {s} segundos para contestar SÍ o NO a la pregunta de ese código. Si se acaba el tiempo o la respuesta es incorrecta, es un error.",
+  "codigo": "Código",
+  "pregunta": "Pregunta (responda en la válvula)",
+  "nota": "La válvula no se desactiva: sigue pidiendo hasta el final. No suma tiempo al reloj."
+ },
+ "nucleo": {
+  "intro": "Cuando todo lo demás está resuelto, aparece el núcleo. Muestra un código de pregunta y varias opciones. Busque el código en la tabla, haga la pregunta y que el Desarmador toque la respuesta. Cada respuesta equivocada es un error.",
+  "queAnotar": "Qué anotar durante la partida",
+  "repetidos": "Si la bomba tiene dos módulos del mismo tipo, el núcleo no pregunta por ese tipo.",
+  "preguntas": "Códigos de pregunta",
+  "codigo": "Código",
+  "pregunta": "Pregunta",
+  "error": "Si no anotaron, no adivinen al azar: piensen juntos."
+ },
+ "recuerdos": {
+  "pregunta": {
+   "cables.color": "¿De qué color era el cable que cortaron correctamente en el cableado?",
+   "cables.cantidad": "¿Cuántos cables tenía el cableado?",
+   "pulsador.palabra": "¿Qué palabra tenía el pulsador?",
+   "pulsador.color": "¿De qué color era el pulsador?",
+   "glifos.primera": "¿Qué tecla del teclado de glifos presionaron primero (posición)?",
+   "homofonos.pantalla2": "¿Qué palabra mostró la pantalla de homófonos en la etapa 2?",
+   "registro.etiqueta3": "¿Qué etiqueta tenía el botón que presionaron en la etapa 3 del registro?",
+   "laberinto.filaMeta": "¿En qué fila (1 a 6, de arriba abajo) estaba la meta del laberinto?",
+   "global.erroresCapa2": "¿Cuántos errores llevaban al abrir la capa 2?",
+   "global.primero": "¿Qué módulo resolvieron primero?",
+   "resistencias.voltaje": "¿Qué voltaje tenía impreso el banco de resistencias?",
+   "telegrafo.palabra": "¿Qué palabra transmitía el telégrafo?",
+   "combinacion.palabra": "¿Qué palabra formaron en la cerradura de rodillos?"
+  },
+  "anotar": {
+   "cables.color": "El color del cable cortado correctamente.",
+   "cables.cantidad": "Cuántos cables tenía el cableado.",
+   "pulsador.palabra": "La palabra del pulsador.",
+   "pulsador.color": "El color del pulsador.",
+   "glifos.primera": "La posición de la primera tecla de glifos presionada.",
+   "homofonos.pantalla2": "La palabra de la pantalla de homófonos en la etapa 2.",
+   "registro.etiqueta3": "La etiqueta del botón presionado en la etapa 3 del registro (la última vez que lo completaron).",
+   "laberinto.filaMeta": "La fila de la meta del laberinto.",
+   "global.erroresCapa2": "Cuántos errores llevaban al abrir la capa 2.",
+   "global.primero": "Qué módulo resolvieron primero.",
+   "resistencias.voltaje": "El voltaje impreso en el banco de resistencias.",
+   "telegrafo.palabra": "La palabra del telégrafo.",
+   "combinacion.palabra": "La palabra de la cerradura de rodillos."
+  }
  }
 }
