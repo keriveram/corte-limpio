@@ -1,6 +1,6 @@
 # STATUS
-Última actualización: 2026-12-08 04:45 UTC
-Fase actual: F6 — terminada
+Última actualización: 2026-12-08 04:48 UTC
+Fase actual: F7 — en curso
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
@@ -20,8 +20,9 @@ Fase actual: F6 — terminada
 - F5: revisión de la lista 8.3 en todas las pantallas (sin degradados morados, sin vidrio, sin emojis: se quitó un símbolo de copo de nieve del adorno del manual; todo imita papel, placas y carpetas); sonidos de la sección 9 completos (tic doble en los últimos 30 s y acelerado por errores, corte, botón, tecla, error, resuelto, hoja, destornillador, tapa, condensador, válvula, Morse, explosión con corte y pitido, desactivada, ambientes).
 - F6: README completo con capturas (docs/img), GUIA_DE_USUARIO.md, docs/DISENO.md, docs/ARQUITECTURA.md, docs/AGREGAR_MODULO.md, docs/AGREGAR_EXPEDIENTE.md, docs/RUTA_LANZAMIENTO.md, CREDITOS.md y CHANGELOG.md.
 - F6: modo sin conexión (sw.js de red primero con caché nombrada por versión de reglas y de app; borra cachés viejas; manifest.webmanifest). Impresión del manual y récords locales ya existían.
+- F7: tests/smoke/smoke.mjs (npm run smoke): servidor propio + Chromium; juega niveles 1, 3 y 5 completos tocando el lienzo, recarga a mitad de partida (misma bomba, reloj siguió), comprueba el código de verificación entre Desarmador e Indicador y que el manual no se desborde en 360 px. Todo pasa.
 ## SIGUIENTE PASO EXACTO
-Empezar F7: crear tests/smoke/smoke.mjs (Playwright: flujo Desarmador nivel 1 y nivel 3 completo, Indicador, recarga) y revisar legibilidad a 360 px.
+Revisar a 360 px el informe, «Cómo jugar» y la selección con partida personalizada; corregir lo que se vea mal; luego escribir LEEME_MAÑANA.md.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3
