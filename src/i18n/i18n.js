@@ -14,9 +14,13 @@ export function usarDiccionario(d) { dic = d; }
 /** Valor crudo (cadena, lista u objeto) de una clave con puntos. */
 export function tr(clave) {
   let v = dic;
-  for (const p of clave.split('.')) {
+  const partes = clave.split('.');
+  for (let i = 0; i < partes.length; i++) {
     if (v == null) return undefined;
-    v = v[p];
+    // Claves que contienen puntos (p. ej. 'cables.color' dentro de recuerdos.pregunta).
+    const resto = partes.slice(i).join('.');
+    if (i < partes.length - 1 && typeof v === 'object' && resto in v) return v[resto];
+    v = v[partes[i]];
   }
   return v;
 }

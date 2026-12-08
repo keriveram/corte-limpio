@@ -477,16 +477,17 @@
   "intro": "Una pantalla con un número del 1 al 4 y cuatro botones numerados debajo. Son 5 etapas. Cada etapa depende de lo que se presionó antes: anoten en cada etapa la posición y la etiqueta del botón presionado.",
   "posiciones": "Posición: de izquierda a derecha, 1 a 4. Etiqueta: el número impreso en el botón.",
   "colEtapa": "Etapa",
-  "colPantalla": "Pantalla {d}",
-  "etapa": "Etapa {n}",
+  "colPantalla": "Pant. {d}",
+  "etapa": "E{n}",
   "r": {
-   "posicion": "posición {k}",
-   "etiqueta": "etiqueta {k}",
-   "posicionDe": "misma posición que en la etapa {e}",
-   "etiquetaDe": "misma etiqueta que en la etapa {e}"
+   "posicion": "pos. {k}",
+   "etiqueta": "etiq. {k}",
+   "posicionDe": "pos. de E{e}",
+   "etiquetaDe": "etiq. de E{e}"
   },
   "error": "Un error devuelve el módulo a la etapa 1, con números nuevos. Borren lo anotado.",
-  "consejo": "Anoten así: «E1: pos 3, etiq 2». El bloc de notas está arriba, en «Notas»."
+  "consejo": "Anoten así: «E1: pos 3, etiq 2». El bloc de notas está arriba, en «Notas».",
+  "leyenda": "«pos. 3»: el botón en la posición 3. «etiq. 2»: el botón que dice 2. «pos. de E1»: el botón en la misma posición que presionaron en la etapa 1. «etiq. de E2»: el botón con la misma etiqueta que presionaron en la etapa 2."
  },
  "laberinto": {
   "intro": "Una rejilla de 6×6 con un cuadro blanco (el Desarmador), un triángulo rojo (la meta) y dos anillos. Las paredes no se ven en la bomba: solo en este manual.",

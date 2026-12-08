@@ -1,14 +1,15 @@
 # STATUS
-Última actualización: 2026-12-08 04:19 UTC
-Fase actual: F2 — Profundidad
+Última actualización: 2026-12-08 04:20 UTC
+Fase actual: F2 — Profundidad (terminada)
 ## Hecho
 - F0: estructura de carpetas, index.html con portada y elección de rol, .nojekyll, package.json de desarrollo, fuentes OFL (VT323, Courier Prime, Oswald) en assets/fonts con su licencia, primera prueba (node --test).
 - F1: PRNG (cyrb128+sfc32, solo enteros), semillas, código de verificación y sus pruebas.
 - F1: bordes, condiciones, módulos cables/pulsador/glifos (reglas, manual, vista), generador de bombas, motor de partida (reloj absoluto, errores, capas), persistencia y prueba de equidad.
 - F1: interfaz completa (selección, verificación, lectura, desarmador con lienzo pixelado y zoom, indicador con manual navegable, informe, ajustes, cómo jugar), sonidos básicos y ambientes, pruebas de determinismo/persistencia/balance.
 - F2: módulos homofonos, registro_etapas, laberinto, tornillos (tapa entre capas), valvula (needy), núcleo con recuerdos; simulación de partidas completas por nivel.
+- F2 terminada: niveles 1 a 3 completos y jugables (capas, tapa, válvula, núcleo), revisados en navegador.
 ## SIGUIENTE PASO EXACTO
-Revisar en navegador (scratchpad jugar.cjs con nivel 3) los módulos de F2 y sus páginas de manual; corregir lo visual; luego cerrar F2 y empezar F3 con resistencias.
+Empezar F3: crear src/modulos/resistencias/ (reglas.js, manual.js, vista.js, index.js) con código de colores, voltaje y tabla de corriente→terminal; registrarlo en src/modulos/registro.js.
 ## Pendiente (en orden)
 - F1 — Partida mínima jugable (PRNG, selección, verificación, lectura, temporizador, errores, fin, persistencia, lienzo, bordes, cables/pulsador/glifos, manual, sonidos básicos, pruebas 1–5)
 - F2 — homofonos, registro_etapas, laberinto, capas con tornillos, valvula, núcleo, niveles 1–3

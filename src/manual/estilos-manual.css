@@ -114,7 +114,8 @@
 .dos-col { display: flex; flex-wrap: wrap; gap: 0 12px; align-items: flex-start; }
 .tabla--compacta { font-size: .9em; }
 .tabla--compacta th, .tabla--compacta td { padding: 2px 6px; }
-.tabla--registro td { font-size: .92em; }
+.tabla--registro td { font-size: .86em; white-space: nowrap; }
+.tabla--registro { width: 100%; }
 .lab-galeria { display: flex; flex-wrap: wrap; gap: 10px; }
 .lab-mapa { margin: 0; text-align: center; font-size: .85em; }
 .lab-mapa svg { display: block; background: rgba(255,255,255,.18); }

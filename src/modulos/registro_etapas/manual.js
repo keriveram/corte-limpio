@@ -21,7 +21,7 @@ export function paginaManual(reglas, ctx) {
   }
   return `<p>${t('registro.intro')}</p><p>${t('registro.posiciones')}</p>
 ${tabla([t('registro.colEtapa'), ...[1, 2, 3, 4].map((d) => t('registro.colPantalla', { d }))], filas, 'tabla--compacta tabla--registro')}
-<p class="nota">${t('registro.error')}</p><p class="ejemplo">${t('registro.consejo')}</p>`;
+<p class="nota">${t('registro.leyenda')}</p><p class="nota">${t('registro.error')}</p><p class="ejemplo">${t('registro.consejo')}</p>`;
 }
 
 export { ord };
