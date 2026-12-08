@@ -1,21 +1,172 @@
 {
-  "app": {
-    "titulo": "CORTE LIMPIO",
-    "frase": "Una caja, un reloj y alguien al otro lado de la línea leyendo despacio.",
-    "aviso": "Se juega en llamada. Uno desarma, el otro lee.",
-    "empezar": "Empezar",
-    "comoJugar": "Cómo jugar",
-    "ajustes": "Ajustes",
-    "version": "Reglas v{reglas} · app {app}",
-    "cargando": "Cargando...",
-    "atras": "Atrás",
-    "menu": "Menú"
+ "app": {
+  "titulo": "CORTE LIMPIO",
+  "frase": "Una caja, un reloj y alguien al otro lado de la línea leyendo despacio.",
+  "aviso": "Se juega en llamada. Uno desarma, el otro lee.",
+  "empezar": "Empezar",
+  "comoJugar": "Cómo jugar",
+  "ajustes": "Ajustes",
+  "version": "Reglas v{reglas} · app {app}",
+  "cargando": "Cargando...",
+  "atras": "Atrás",
+  "menu": "Menú"
+ },
+ "rol": {
+  "titulo": "¿Qué te toca?",
+  "desarmador": "DESARMADOR",
+  "desarmadorDesc": "Ves la bomba y el reloj. Tocas, cortas, giras. No tienes manual.",
+  "indicador": "INDICADOR",
+  "indicadorDesc": "Tienes el manual. Nunca ves la bomba. Lees, preguntas, ordenas."
+ },
+ "comun": {
+  "ordinales": [
+   "primer",
+   "segundo",
+   "tercer",
+   "cuarto",
+   "quinto",
+   "sexto",
+   "séptimo",
+   "octavo"
+  ],
+  "color": {
+   "rojo": "rojo",
+   "azul": "azul",
+   "amarillo": "amarillo",
+   "blanco": "blanco",
+   "negro": "negro",
+   "verde": "verde",
+   "naranja": "naranja",
+   "morado": "morado",
+   "cafe": "café",
+   "gris": "gris",
+   "dorado": "dorado",
+   "plateado": "plateado"
   },
-  "rol": {
-    "titulo": "¿Qué te toca?",
-    "desarmador": "DESARMADOR",
-    "desarmadorDesc": "Ves la bomba y el reloj. Tocas, cortas, giras. No tienes manual.",
-    "indicador": "INDICADOR",
-    "indicadorDesc": "Tienes el manual. Nunca ves la bomba. Lees, preguntas, ordenas."
+  "colorPlural": {
+   "rojo": "rojos",
+   "azul": "azules",
+   "amarillo": "amarillos",
+   "blanco": "blancos",
+   "negro": "negros",
+   "verde": "verdes"
+  },
+  "posicion": {
+   "arribaIzq": "arriba a la izquierda",
+   "arribaDer": "arriba a la derecha",
+   "abajoIzq": "abajo a la izquierda",
+   "abajoDer": "abajo a la derecha"
   }
+ },
+ "puertos": {
+  "peine": "Peine",
+  "tridente": "Tridente",
+  "medialuna": "Media Luna",
+  "escalera": "Escalera",
+  "ojo": "Ojo de Buey",
+  "cuna": "Cuña"
+ },
+ "fabricantes": {
+  "cuna": {
+   "nombre": "Talleres La Cuña",
+   "figura": "triángulo"
+  },
+  "omega": {
+   "nombre": "Metalúrgica Omega",
+   "figura": "cuadrado"
+  },
+  "andes": {
+   "nombre": "Electroandes",
+   "figura": "pentágono"
+  },
+  "samper": {
+   "nombre": "Fundición Samper",
+   "figura": "hexágono"
+  },
+  "roa": {
+   "nombre": "Hermanos Roa",
+   "figura": "rombo"
+  }
+ },
+ "cond": {
+  "serieImpar": "la serie termina en un dígito impar",
+  "seriePar": "la serie termina en un dígito par",
+  "serieVocal": "la serie contiene una vocal",
+  "serieSinVocal": "la serie no contiene ninguna vocal",
+  "pilasMas": "hay más de {k} pilas",
+  "pilasMenos": "hay menos de {k} pilas",
+  "hayPilaD": "hay al menos una pila D",
+  "hayPilaAA": "hay al menos una pila AA",
+  "puerto": "hay un puerto {x}",
+  "sinPuerto": "no hay ningún puerto {x}",
+  "puertosMas": "hay más de {k} puertos",
+  "indEncendido": "hay un indicador {x} encendido",
+  "indPresente": "hay un indicador {x} (encendido o apagado)",
+  "masEncendidos": "hay más indicadores encendidos que apagados",
+  "fabricante": "el fabricante es {x}",
+  "ladosMas": "la figura del fabricante tiene más de {k} lados",
+  "mesPar": "el mes de fabricación es par",
+  "anioAntes": "la bomba se fabricó antes de {k}",
+  "sumaSerieMas": "los dígitos de la serie suman más de {k}"
+ },
+ "modulos": {
+  "cables": "Cableado",
+  "pulsador": "Pulsador",
+  "glifos": "Teclado de glifos"
+ },
+ "cables": {
+  "intro": "De 3 a 6 cables horizontales, de borne a borne. Algunos llevan una franja de otro color. Se corta exactamente un cable: el que indique la primera regla que se cumpla.",
+  "orden": "Los cables se cuentan de arriba hacia abajo. «Primero» es el de más arriba. Las reglas se leen en orden y se aplica solo la primera que se cumpla.",
+  "siHay": "Si hay {n} cables",
+  "otroCaso": "en cualquier otro caso, corte el {ordinal} cable.",
+  "ejemplo": "Ejemplo de lectura: «4 cables: rojo, azul con franja blanca, negro, negro». Busque el bloque de 4 cables y recórralo de arriba abajo.",
+  "cond": {
+   "sinColor": "Si no hay cables {c}",
+   "unoColor": "Si hay exactamente un cable {c}",
+   "variosColor": "Si hay más de un cable {c}",
+   "ultimoColor": "Si el último cable es {c}",
+   "primeroColor": "Si el primer cable es {c}",
+   "hayFranja": "Si algún cable tiene franja",
+   "masQue": "Si hay más cables {c} que cables {c2}",
+   "bordeConColor": "Si {borde} y hay al menos un cable {c}",
+   "borde": "Si {borde}"
+  },
+  "acc": {
+   "posicion": "corte el {ordinal} cable",
+   "primeroDe": "corte el primer cable {c}",
+   "ultimoDe": "corte el último cable {c}",
+   "primeroFranja": "corte el primer cable con franja",
+   "ultimoFranja": "corte el último cable con franja"
+  }
+ },
+ "pulsador": {
+  "intro": "Un botón grande con color y una palabra impresa. A la derecha, una tira de luz que solo se enciende mientras el botón está hundido.",
+  "paso1": "Paso 1. ¿Tocar o mantener?",
+  "paso2": "Paso 2. Si hay que mantener",
+  "otroCaso": "en cualquier otro caso: {dec}.",
+  "mantener": "Mantenga el botón hundido. La tira se enciende con un color. Suelte cuando el reloj de la bomba muestre el dígito de la tabla en cualquier posición.",
+  "colTira": "Color de la tira",
+  "colDigito": "Suelte con un",
+  "ajuste": "Corrección de taller: si {borde}, sume {suma} al dígito de la tabla (después del 9 viene el 0).",
+  "ejemplo": "«Tocar» significa hundir y soltar enseguida, en menos de medio segundo. Si lo mantiene más, la tira se enciende y ya cuenta como mantener.",
+  "dec": {
+   "tocar": "toque y suelte",
+   "mantener": "mantenga"
+  },
+  "cond": {
+   "color": "Si el botón es {c}",
+   "palabra": "Si el botón dice {w}",
+   "colorYBorde": "Si el botón es {c} y {borde}",
+   "palabraYBorde": "Si el botón dice {w} y {borde}",
+   "colorYPalabra": "Si el botón es {c} y dice {w}",
+   "borde": "Si {borde}"
+  }
+ },
+ "glifos": {
+  "intro": "Cuatro teclas con símbolos. Uno de los recuadros numerados de abajo contiene los cuatro; solo uno.",
+  "orden": "Presione las teclas en el orden en que aparecen sus símbolos en ese recuadro, de arriba hacia abajo.",
+  "invertir": "Excepción: si {borde}, presiónelas al revés (de abajo hacia arriba).",
+  "sinInvertir": "No hay excepciones para este teclado.",
+  "consejo": "Consejo: pongan nombres propios a los símbolos durante la lectura («la horquilla», «el gusano») y úsenlos toda la partida."
+ }
 }

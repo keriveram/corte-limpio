@@ -1,0 +1,13 @@
+{
+  "comentario": "Balance por nivel. segPorCarga debe ser estrictamente decreciente. Ver docs/BALANCE.md.",
+  "segTapa": 30,
+  "segNucleo": 45,
+  "redondeoSeg": 15,
+  "niveles": [
+    { "nivel": 1, "modulos": 3, "capas": 1, "needies": [0, 0], "segPorCarga": 75, "errores": 3, "aceleracionPermil": 1000, "lecturaSeg": 120, "nucleo": false, "preguntasNucleo": 0, "usarTrasera": false, "cargaMin": 3, "cargaMax": 5, "peligro": 0 },
+    { "nivel": 2, "modulos": 5, "capas": 2, "needies": [0, 0], "segPorCarga": 55, "errores": 3, "aceleracionPermil": 1000, "lecturaSeg": 120, "nucleo": false, "preguntasNucleo": 0, "usarTrasera": false, "cargaMin": 6, "cargaMax": 10, "peligro": 0 },
+    { "nivel": 3, "modulos": 7, "capas": 2, "needies": [1, 1], "segPorCarga": 40, "errores": 2, "aceleracionPermil": 1150, "lecturaSeg": 120, "nucleo": true, "preguntasNucleo": 2, "usarTrasera": false, "cargaMin": 10, "cargaMax": 14, "peligro": 1 },
+    { "nivel": 4, "modulos": 9, "capas": 3, "needies": [1, 2], "segPorCarga": 31, "errores": 2, "aceleracionPermil": 1250, "lecturaSeg": 120, "nucleo": true, "preguntasNucleo": 3, "usarTrasera": true, "cargaMin": 14, "cargaMax": 18, "peligro": 2 },
+    { "nivel": 5, "modulos": 11, "capas": 3, "needies": [2, 2], "segPorCarga": 24, "errores": 1, "aceleracionPermil": 1250, "lecturaSeg": 120, "nucleo": true, "preguntasNucleo": 4, "usarTrasera": true, "cargaMin": 18, "cargaMax": 22, "peligro": 3 }
+  ]
+}
